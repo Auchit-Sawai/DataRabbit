@@ -2,7 +2,7 @@
 
 **A source-aware toolkit for official interest-rate time series.**
 
-DataRabbit collects, validates and publishes rate observations with their source identifiers and reuse conditions attached. The first release is a Python package and scheduled GitHub workflow. It does not require a hosted database or website.
+DataRabbit collects, validates and publishes rate observations with their source identifiers and reuse conditions attached. The project includes a Python collection package, a static analysis dashboard, and GitHub Actions for data checks and site deployment. It does not require a hosted database or server.
 
 > **Coverage is evidence-led.** A source is listed as planned until a collector has returned real observations and its redistribution terms have been reviewed. Empty results are reported as empty; they are never filled with estimates.
 
@@ -16,6 +16,7 @@ DataRabbit collects, validates and publishes rate observations with their source
 | ECB and central-bank adapters | Partial live checks returned sample rows; source-specific collection and storage limits are documented below |
 | FRED | Adapter implemented; API key and per-series redistribution review required |
 | Historical observations | None committed yet |
+| Dashboard | Static country, source, category and series filters; rate chart, summary metrics and CSV export |
 | Daily GitHub Actions workflow | Added; scheduled runs are gated off until source checks pass |
 
 This status table is intentionally conservative. Source availability is not the same as confirmed country coverage.
@@ -41,6 +42,8 @@ The collection engine is the single entry point. Each collector can fail indepen
 The schema supports central-bank policy rates, overnight and benchmark rates, deposit and savings rates, fixed-term deposits, commercial lending, mortgages, government yields and money-market rates. An empty category means no confirmed data has been collected for it.
 
 ## Quick start
+
+The [Global Rates dashboard](https://auchit-sawai.github.io/DataRabbit/) reads the coverage catalog and permitted observations published with this repository.
 
 ```powershell
 py -m venv .venv

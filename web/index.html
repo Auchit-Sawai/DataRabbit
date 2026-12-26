@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <meta name="description" content="Explore and analyse officially sourced global interest-rate observations.">
+  <title>DataRabbit — Global Rates</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="DataRabbit home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DATARABBIT <b>/</b> GLOBAL RATES</span>
+    </a>
+    <div class="top-actions">
+      <span class="status-pill"><span class="status-dot"></span><span id="data-status">Loading data</span></span>
+      <a class="repo-link" href="https://github.com/Auchit-Sawai/DataRabbit" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A source-aware market monitor</p>
+        <h1>Rates, made<br><em>readable.</em></h1>
+        <p class="hero-intro">Explore official interest-rate observations by country, source and series. Every number keeps its provenance close.</p>
+      </div>
+      <div class="hero-side">
+        <span class="hero-index">01 <i>—</i> GLOBAL SNAPSHOT</span>
+        <p id="snapshot-note">Coverage is built only from observations stored in this repository.</p>
+        <a href="#sources">See source status <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="metric-grid" aria-label="Data summary">
+      <article class="metric-card metric-primary"><span>Observations</span><strong id="metric-observations">—</strong><small>saved in the repository</small></article>
+      <article class="metric-card"><span>Countries / areas</span><strong id="metric-countries">—</strong><small>with confirmed observations</small></article>
+      <article class="metric-card"><span>Rate categories</span><strong id="metric-categories">—</strong><small>represented in saved data</small></article>
+      <article class="metric-card"><span>Latest observation</span><strong class="metric-date" id="metric-latest">—</strong><small id="metric-latest-label">date in saved data</small></article>
+    </section>
+
+    <section class="workspace" aria-labelledby="analysis-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Explore the series</p><h2 id="analysis-title">Analysis desk</h2></div>
+        <button id="download-csv" class="button button-outline" type="button" disabled>Download CSV <span aria-hidden="true">↓</span></button>
+      </div>
+
+      <div class="filters" role="group" aria-label="Observation filters">
+        <label>Country or area<select id="filter-country"><option value="">All countries / areas</option></select></label>
+        <label>Source<select id="filter-source"><option value="">All sources</option></select></label>
+        <label>Rate category<select id="filter-category"><option value="">All categories</option></select></label>
+        <label>Series<select id="filter-series"><option value="">All series</option></select></label>
+        <label class="date-filter">From<input id="filter-from" type="date"></label>
+        <label class="date-filter">To<input id="filter-to" type="date"></label>
+      </div>
+
+      <div class="analysis-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Observed values · percent</p><h3>Rate history</h3></div><span id="chart-count" class="muted-count">0 points</span></div>
+          <div id="chart-wrap" class="chart-wrap"><div id="chart-empty" class="empty-chart"><span class="empty-orbit" aria-hidden="true">↗</span><strong>No observations to plot</strong><p>When cleared datasets are added, their rate history will appear here.</p></div><svg id="rate-chart" role="img" aria-label="Interest-rate history chart" hidden></svg></div>
+          <div id="chart-legend" class="chart-legend" aria-label="Chart series"></div>
+        </article>
+        <div class="insight-stack">
+          <article class="insight-card"><span>Latest selected rate</span><strong id="selected-latest">—</strong><small id="selected-latest-detail">Choose a series with saved data</small></article>
+          <article class="insight-card"><span>Selected period average</span><strong id="selected-average">—</strong><small>Arithmetic mean of visible observations</small></article>
+          <article class="insight-card"><span>Selected period range</span><strong id="selected-range">—</strong><small id="selected-range-detail">Minimum to maximum</small></article>
+          <p class="analysis-note">Analysis is descriptive. Values are not adjusted, interpolated or forecast.</p>
+        </div>
+      </div>
+
+      <article class="panel table-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Filtered observations</p><h3>Latest records</h3></div><span id="table-count" class="muted-count">0 rows</span></div>
+        <div class="table-scroll"><table><thead><tr><th>Date</th><th>Country / area</th><th>Rate</th><th>Series</th><th>Source</th></tr></thead><tbody id="observations-body"><tr><td colspan="5" class="empty-table">No saved observations match these filters.</td></tr></tbody></table></div>
+        <p id="table-limit" class="table-footnote"></p>
+      </article>
+    </section>
+
+    <section id="sources" class="source-section">
+      <div class="section-heading"><div><p class="eyebrow">Provenance first</p><h2>Source register</h2></div><a class="text-link" href="https://github.com/Auchit-Sawai/DataRabbit/blob/main/docs/source-research.md" target="_blank" rel="noreferrer">Research notes <span aria-hidden="true">↗</span></a></div>
+      <div id="source-list" class="source-list"><p class="loading-note">Loading source register…</p></div>
+      <p class="source-disclaimer">A successful API request does not by itself clear data for redistribution. Coverage counts only records committed to the processed data folder.</p>
+    </section>
+  </main>
+
+  <footer><span>DATARABBIT <b>/</b> GLOBAL RATES</span><span>Source-attributed observations · no forecasts</span><a href="https://github.com/Auchit-Sawai/DataRabbit" target="_blank" rel="noreferrer">Built in the open <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

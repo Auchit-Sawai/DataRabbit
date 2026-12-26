@@ -89,6 +89,7 @@ def write_coverage(root: Path, registry_path: Path, *, failed_collectors: list[s
     if not dry_run:
         json_path.parent.mkdir(parents=True, exist_ok=True)
         json_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_catalog(root)
         countries = data["confirmed_coverage"]["countries"]
         lines = [
             "# Global Rates coverage", "", "Generated from committed observation files.", "",
@@ -108,3 +109,40 @@ def write_coverage(root: Path, registry_path: Path, *, failed_collectors: list[s
             lines += ["", "## Failed collectors", ""] + [f"- {x}" for x in data["failed_collectors"]]
         md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return data
+
+
+def write_catalog(root: Path) -> dict[str, Any]:
+    """Write a small, deterministic index for the static dashboard."""
+    processed = root / "processed"
+    datasets = []
+    if processed.exists():
+        for path in sorted(processed.rglob("*.json")):
+            try:
+                rows = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(rows, list) or not rows:
+                continue
+            dates = [row.get("observation_date") for row in rows if isinstance(row, dict) and row.get("observation_date")]
+            first = next((row for row in rows if isinstance(row, dict)), {})
+            datasets.append({
+                "path": path.relative_to(root).as_posix(),
+                "source_id": first.get("source_id"),
+                "country_code": first.get("country_code"),
+                "country_name": first.get("country_name"),
+                "rate_category": first.get("rate_category"),
+                "rate_identifier": first.get("rate_identifier"),
+                "rate_name": first.get("rate_name"),
+                "currency": first.get("currency"),
+                "row_count": len(rows),
+                "first_date": min(dates) if dates else None,
+                "latest_date": max(dates) if dates else None,
+            })
+    catalog = {"schema_version": 1, "dataset_count": len(datasets),
+               "observation_count": sum(item["row_count"] for item in datasets), "datasets": datasets}
+    target = root / "coverage" / "catalog.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+    if not target.exists() or target.read_text(encoding="utf-8") != content:
+        target.write_text(content, encoding="utf-8")
+    return catalog

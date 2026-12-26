@@ -1,0 +1,50 @@
+name: Publish Global Rates dashboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "global_rates/data/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Prepare static dashboard and data
+        run: |
+          mkdir -p public/data
+          cp -R web/. public/
+          cp global_rates/data/coverage/coverage.json public/data/
+          cp global_rates/data/coverage/catalog.json public/data/
+          if [ -d global_rates/data/processed ]; then
+            cp -R global_rates/data/processed public/data/processed
+          fi
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

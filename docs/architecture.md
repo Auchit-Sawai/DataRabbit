@@ -2,7 +2,7 @@
 
 ## Starting state
 
-The GitHub account had no repository named DataRabbit and no existing codebase to assess. A new private repository was created after Auchit authorized creating one. Its starting tree was empty: no language, collectors, currency or economic modules, database, API, dependencies, tests, or workflows existed. Therefore this is a greenfield module, not a rewrite of an existing application.
+No existing DataRabbit codebase was available to assess. The project started from an empty tree: no language, collectors, currency or economic modules, database, API, dependencies, tests, or workflows existed. Therefore this is a greenfield module, not a rewrite of an existing application.
 
 ## Proposed architecture
 
@@ -12,7 +12,7 @@ The GitHub account had no repository named DataRabbit and no existing codebase t
 - **Storage:** partition processed CSV/JSON by source/category/country/year. Compare stable observation keys before writing, retain superseded values in a revision ledger, and create checksums for actual output changes.
 - **Coverage:** derive counts and date spans from collected records and report source failures and licensing blocks separately. Planned coverage is not counted as confirmed coverage.
 - **Automation:** a daily workflow will run only after source verification. It will use a lock, least-privilege `contents: write`, avoid no-op commits, and read API credentials from GitHub Secrets.
-- **Distribution:** source code, registry, docs, reports, and only permitted observations live in GitHub. There is no hosted database or production website in this release.
+- **Distribution:** source code, registry, docs, reports, and only permitted observations live in GitHub. A static dashboard is built from the saved coverage catalog and observations; it has no database or server-side API.
 
 ## Reusable components
 
@@ -37,4 +37,4 @@ The source matrix and official endpoints are in [source research](source-researc
 
 ## Current phase evidence
 
-The repository architecture is confirmed empty before implementation. Source findings are documented from the linked institutional pages. External API connectivity has not yet been confirmed from the execution environment; no observations are represented as collected.
+The repository architecture was confirmed empty before implementation. Source findings and API sample checks are documented in the linked research notes. A static dashboard now reads a generated catalog and committed records; no observations are represented as collected while the catalog is empty.
