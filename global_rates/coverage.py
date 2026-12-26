@@ -24,11 +24,15 @@ def build_coverage(root: Path, registry_path: Path, failed_collectors: list[str]
                 observations.extend(row for row in rows if isinstance(row, dict))
 
     by_country: dict[str, list[dict]] = defaultdict(list)
+    by_area: dict[str, list[dict]] = defaultdict(list)
     by_source: dict[str, list[dict]] = defaultdict(list)
     categories: set[str] = set()
     for row in observations:
         if row.get("country_code"):
             by_country[row["country_code"]].append(row)
+        area_key = row.get("country_code") or row.get("country_name")
+        if area_key:
+            by_area[str(area_key)].append(row)
         by_source[row.get("source_id", "unknown")].append(row)
         if row.get("rate_category"):
             categories.add(row["rate_category"])
@@ -50,10 +54,11 @@ def build_coverage(root: Path, registry_path: Path, failed_collectors: list[str]
         })
 
     countries = []
-    for code, rows in sorted(by_country.items()):
+    for code, rows in sorted(by_area.items()):
         dates = [r["observation_date"] for r in rows if r.get("observation_date")]
+        iso3 = next((r.get("country_code") for r in rows if r.get("country_code")), None)
         countries.append({
-            "iso3": code,
+            "iso3": iso3,
             "name": next((r.get("country_name") for r in rows if r.get("country_name")), None),
             "observation_count": len(rows),
             "sources": sorted({r.get("source_id") for r in rows}),
@@ -65,7 +70,8 @@ def build_coverage(root: Path, registry_path: Path, failed_collectors: list[str]
     return {
         "confirmed_coverage": {
             "countries": countries,
-            "country_count": len(countries),
+            "country_count": len(by_country),
+            "geographic_area_count": len(countries),
             "sources_with_observations": sorted(k for k, v in by_source.items() if v),
             "rate_categories": sorted(categories),
             "observation_count": len(observations),
@@ -94,12 +100,13 @@ def write_coverage(root: Path, registry_path: Path, *, failed_collectors: list[s
         lines = [
             "# Global Rates coverage", "", "Generated from committed observation files.", "",
             f"- Confirmed countries: **{data['confirmed_coverage']['country_count']}**",
+            f"- Countries and areas: **{data['confirmed_coverage']['geographic_area_count']}**",
             f"- Observations: **{data['confirmed_coverage']['observation_count']}**",
             f"- Categories: {', '.join(data['confirmed_coverage']['rate_categories']) or 'none'}",
             f"- Sources with observations: {', '.join(data['confirmed_coverage']['sources_with_observations']) or 'none'}",
-            "", "## Countries", "", "| Country | Code | Rows | First date | Latest date | Sources |", "|---|---:|---:|---|---|---|",
+            "", "## Countries and areas", "", "| Country or area | ISO3 | Rows | First date | Latest date | Sources |", "|---|---:|---:|---|---|---|",
         ]
-        lines.extend(f"| {r['name'] or 'Unknown'} | {r['iso3']} | {r['observation_count']} | {r['historical_start']} | {r['latest_observation']} | {', '.join(r['sources'])} |" for r in countries)
+        lines.extend(f"| {r['name'] or 'Unknown'} | {r['iso3'] or '—'} | {r['observation_count']} | {r['historical_start']} | {r['latest_observation']} | {', '.join(r['sources'])} |" for r in countries)
         if not countries:
             lines.append("| No committed observations | — | 0 | — | — | — |")
         lines += ["", "## Source status", "", "| Source | Status | Observations | Reuse review |", "|---|---|---:|---|"]

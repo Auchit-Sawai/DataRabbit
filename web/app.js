@@ -40,13 +40,14 @@ function populateFilters() {
 function updateSummary() {
   const summary = state.coverage.confirmed_coverage;
   setMetric("metric-observations", number.format(summary.observation_count));
-  setMetric("metric-countries", number.format(summary.country_count));
+  setMetric("metric-countries", number.format(summary.geographic_area_count ?? summary.country_count));
   setMetric("metric-categories", number.format(summary.rate_categories.length));
   const latest = state.catalog.datasets.reduce((max, item) => item.latest_date && item.latest_date > max ? item.latest_date : max, "");
   setMetric("metric-latest", latest ? dateLabel(latest) : "None yet");
   setMetric("metric-latest-label", latest ? "latest saved observation" : "no observations committed");
+  const areaCount = summary.geographic_area_count ?? summary.country_count;
   byId("snapshot-note").textContent = latest
-    ? `${number.format(summary.observation_count)} saved observations across ${number.format(summary.country_count)} countries or areas. Latest date: ${dateLabel(latest)}.`
+    ? `${number.format(summary.observation_count)} saved observations across ${number.format(areaCount)} countries or areas. Latest date: ${dateLabel(latest)}.`
     : "The source register is ready. No observations have been cleared and committed yet, so the chart and coverage totals remain empty.";
   byId("data-status").textContent = latest ? "Repository snapshot" : "No saved observations";
   document.querySelector(".status-dot").classList.toggle("ready", Boolean(latest));
