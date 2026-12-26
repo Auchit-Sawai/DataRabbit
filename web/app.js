@@ -1,5 +1,5 @@
 const DATA_ROOT = new URL("./data/", window.location.href);
-const state = { catalog: null, coverage: null, rows: [] };
+const state = { catalog: null, coverage: null, allRows: [], rows: [] };
 const byId = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 const dateLabel = (value) => value ? new Date(`${value}T00:00:00Z`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : "—";
@@ -24,6 +24,10 @@ function fillSelect(id, values, labelFor = (value) => value) {
   }
 }
 
+function seriesKey(item) {
+  return [item.source_id || "", item.country_code || item.country_name || "", item.rate_identifier || item.rate_name || ""].join("|");
+}
+
 function populateFilters() {
   const items = state.catalog.datasets;
   const countries = new Map(items.map((item) => [item.country_code || item.country_name, item.country_name || item.country_code || "Unspecified area"]));
@@ -31,9 +35,16 @@ function populateFilters() {
   fillSelect("filter-country", [...countries.keys()].filter(Boolean).sort(), (value) => countries.get(value));
   fillSelect("filter-source", [...new Set(items.map((item) => item.source_id).filter(Boolean))].sort(), (value) => sources.get(value) || value);
   fillSelect("filter-category", [...new Set(items.map((item) => item.rate_category).filter(Boolean))].sort());
-  fillSelect("filter-series", [...new Set(items.map((item) => item.rate_identifier).filter(Boolean))].sort(), (value) => {
-    const match = items.find((item) => item.rate_identifier === value);
-    return match?.rate_name ? `${match.rate_name} (${value})` : value;
+  const seriesItems = new Map();
+  for (const row of state.allRows) if (!seriesItems.has(seriesKey(row))) seriesItems.set(seriesKey(row), row);
+  const seriesKeys = [...seriesItems.keys()].sort((a, b) => {
+    const labelA = [seriesItems.get(a).country_name, seriesItems.get(a).rate_name, seriesItems.get(a).source_name].join(" ");
+    const labelB = [seriesItems.get(b).country_name, seriesItems.get(b).rate_name, seriesItems.get(b).source_name].join(" ");
+    return labelA.localeCompare(labelB);
+  });
+  fillSelect("filter-series", seriesKeys, (key) => {
+    const item = seriesItems.get(key);
+    return [item.country_name || item.country_code, item.rate_name || item.rate_identifier, item.source_name || item.source_id].filter(Boolean).join(" / ");
   });
 }
 
@@ -59,48 +70,84 @@ function renderSources() {
   for (const source of state.coverage.source_registry || []) {
     const row = document.createElement("div");
     row.className = "source-row";
-    for (const [className, text] of [
-      ["source-name", source.name || source.source_id],
-      ["source-state", source.status || "registered"],
-      ["source-count", `${number.format(source.observations || 0)} rows`],
-      ["source-rights", source.redistribution_status || "review pending"],
-    ]) {
-      const cell = document.createElement("span");
-      cell.className = className;
-      cell.textContent = text;
-      row.append(cell);
+    const identity = document.createElement("div");
+    identity.className = "source-identity";
+    const name = document.createElement("a");
+    name.className = "source-name";
+    name.textContent = source.name || source.source_id;
+    name.href = source.official_website || source.api_docs || "#";
+    name.target = "_blank";
+    name.rel = "noreferrer";
+    identity.append(name);
+    const institution = document.createElement("small");
+    institution.textContent = [source.institution, source.geographic_coverage].filter(Boolean).join(" · ");
+    identity.append(institution);
+
+    const status = document.createElement("span");
+    status.className = "source-state";
+    status.textContent = source.observations
+      ? "Data published"
+      : source.redistribution_status?.includes("review") || source.redistribution_status?.includes("pending")
+        ? "Rights review"
+        : source.status === "pending" ? "Pending research" : "Registered";
+
+    const count = document.createElement("span");
+    count.className = "source-count";
+    count.textContent = `${number.format(source.observations || 0)} rows`;
+
+    const rights = document.createElement("div");
+    rights.className = "source-rights";
+    const rightLabel = document.createElement("span");
+    const rightsLabels = {
+      allowed_with_attribution_unmodified: "Reuse allowed · attribution · unchanged",
+      allowed_with_attribution: "Reuse allowed · attribution",
+      allowed_with_attribution_subject_to_exclusions: "Reuse allowed · exclusions apply",
+      allowed_by_series_after_exclusions_check: "Series checked · attribution required",
+      review_each_indicator: "Indicator-level review required",
+      review_each_series: "Series-level review required",
+      review_terms_per_dataset: "Dataset terms review required",
+      noncommercial_only_pending: "Non-commercial only · review required",
+      pending_confirmation: "Permission confirmation required",
+    };
+    rightLabel.textContent = rightsLabels[source.redistribution_status] || "Terms review required";
+    rights.append(rightLabel);
+    if (source.license_url) {
+      const terms = document.createElement("a");
+      terms.className = "source-terms";
+      terms.href = source.license_url;
+      terms.target = "_blank";
+      terms.rel = "noreferrer";
+      terms.textContent = "Terms ↗";
+      rights.append(terms);
     }
+    row.append(identity, status, count, rights);
     host.append(row);
   }
 }
 
-function selectedDatasets() {
+async function loadCatalogRows() {
+  const paths = [...new Set(state.catalog.datasets.map((dataset) => dataset.path))];
+  if (paths.some((path) => typeof path !== "string" || path.split("/").includes("..") || !/^[\w./-]+$/.test(path))) {
+    throw new Error("The data catalog contains an invalid dataset path.");
+  }
+  const bundles = await Promise.all(paths.map((path) => getJson(new URL(path, DATA_ROOT))));
+  state.allRows = bundles.flat().filter((row) => row && typeof row.rate_value === "number");
+}
+
+function loadRows() {
   const country = byId("filter-country").value;
   const source = byId("filter-source").value;
   const category = byId("filter-category").value;
   const series = byId("filter-series").value;
   const from = byId("filter-from").value;
   const to = byId("filter-to").value;
-  return state.catalog.datasets.filter((item) =>
-    (!country || (item.country_code || item.country_name) === country) &&
-    (!source || item.source_id === source) &&
-    (!category || item.rate_category === category) &&
-    (!series || item.rate_identifier === series) &&
-    (!from || !item.latest_date || item.latest_date >= from) &&
-    (!to || !item.first_date || item.first_date <= to));
-}
-
-async function loadRows() {
-  const datasets = selectedDatasets();
-  const paths = datasets.map((dataset) => dataset.path);
-  if (paths.some((path) => typeof path !== "string" || path.split("/").includes("..") || !/^[\w./-]+$/.test(path))) {
-    throw new Error("The data catalog contains an invalid dataset path.");
-  }
-  const bundles = await Promise.all(paths.map((path) => getJson(new URL(path, DATA_ROOT))));
-  const from = byId("filter-from").value;
-  const to = byId("filter-to").value;
-  state.rows = bundles.flat().filter((row) => row && typeof row.rate_value === "number" &&
-    (!from || row.observation_date >= from) && (!to || row.observation_date <= to))
+  state.rows = state.allRows.filter((row) =>
+    (!country || (row.country_code || row.country_name) === country) &&
+    (!source || row.source_id === source) &&
+    (!category || row.rate_category === category) &&
+    (!series || seriesKey(row) === series) &&
+    (!from || row.observation_date >= from) &&
+    (!to || row.observation_date <= to))
     .sort((a, b) => a.observation_date.localeCompare(b.observation_date));
   renderAnalysis();
 }
@@ -119,6 +166,14 @@ function renderMetrics(rows) {
   if (!rows.length) {
     setMetric("selected-latest", "—"); setMetric("selected-latest-detail", "Choose a series with saved data");
     setMetric("selected-average", "—"); setMetric("selected-range", "—"); setMetric("selected-range-detail", "Minimum to maximum");
+    setMetric("selected-change", "—"); setMetric("selected-change-detail", "Change across the selected period");
+    return;
+  }
+  const series = new Set(rows.map(seriesKey));
+  if (series.size !== 1) {
+    setMetric("selected-latest", "—"); setMetric("selected-latest-detail", "Choose one series for comparable statistics");
+    setMetric("selected-average", "—"); setMetric("selected-range", "—"); setMetric("selected-range-detail", "Choose one series for comparable statistics");
+    setMetric("selected-change", "—"); setMetric("selected-change-detail", "Choose one series for comparable statistics");
     return;
   }
   const latest = rows[rows.length - 1];
@@ -126,9 +181,13 @@ function renderMetrics(rows) {
   setMetric("selected-latest", `${number.format(latest.rate_value)}%`);
   setMetric("selected-latest-detail", `${latest.rate_name || latest.rate_identifier} · ${dateLabel(latest.observation_date)}`);
   setMetric("selected-average", `${number.format(values.reduce((sum, value) => sum + value, 0) / values.length)}%`);
-  const low = Math.min(...values); const high = Math.max(...values);
+  let low = values[0]; let high = values[0];
+  for (const value of values) { low = Math.min(low, value); high = Math.max(high, value); }
   setMetric("selected-range", `${number.format(low)}–${number.format(high)}%`);
   setMetric("selected-range-detail", `${number.format(high - low)} percentage points across ${number.format(values.length)} observations`);
+  const change = latest.rate_value - rows[0].rate_value;
+  setMetric("selected-change", `${change > 0 ? "+" : ""}${number.format(change)} pp`);
+  setMetric("selected-change-detail", `Since ${dateLabel(rows[0].observation_date)}`);
 }
 
 function renderChart(rows) {
@@ -149,14 +208,26 @@ function renderChart(rows) {
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   for (let tick = 0; tick <= 4; tick++) { const val = max - (max - min) * tick / 4; const yy = y(val); svg.append(make("line", { x1: pad.left, x2: width - pad.right, y1: yy, y2: yy, class: "grid-line" })); svg.append(make("text", { x: pad.left - 9, y: yy + 3, "text-anchor": "end", class: "axis-label" }, `${number.format(val)}%`)); }
   const groups = new Map();
-  for (const row of rows) { const key = `${row.country_code || row.country_name || "Area"} · ${row.source_id} · ${row.rate_identifier || row.rate_name}`; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(row); }
+  for (const row of rows) {
+    const key = seriesKey(row);
+    if (!groups.has(key)) groups.set(key, { label: [row.country_name || row.country_code, row.rate_name || row.rate_identifier].filter(Boolean).join(" / "), points: [] });
+    groups.get(key).points.push(row);
+  }
   const colors = ["#64863d", "#d8794e", "#3e7890", "#9a6eae", "#c49a3a", "#527064", "#d15b6a", "#5d6bc0", "#a77746", "#3f9588", "#829338", "#7d7371"];
   let index = 0;
-  for (const [name, points] of groups) {
+  for (const group of groups.values()) {
+    const { label: name, points } = group;
+    points.sort((a, b) => a.observation_date.localeCompare(b.observation_date));
     const color = colors[index % colors.length]; index++;
-    const path = points.map((row, i) => `${i ? "L" : "M"}${x(row).toFixed(2)},${y(row.rate_value).toFixed(2)}`).join(" ");
+    const path = points.map((row, i) => (i ? "L" : "M") + x(row).toFixed(2) + "," + y(row.rate_value).toFixed(2)).join(" ");
     svg.append(make("path", { d: path, fill: "none", stroke: color, "stroke-width": "2.3", "stroke-linecap": "round", "stroke-linejoin": "round" }));
-    for (const row of points) svg.append(make("circle", { cx: x(row), cy: y(row.rate_value), r: points.length < 30 ? 3 : 1.7, fill: color }));
+    if (points.length <= 160) {
+      for (const row of points) {
+        const marker = make("circle", { cx: x(row), cy: y(row.rate_value), r: 3, fill: color });
+        marker.append(make("title", {}, dateLabel(row.observation_date) + " / " + number.format(row.rate_value) + "%"));
+        svg.append(marker);
+      }
+    }
     if (index <= 8) { const item = document.createElement("span"); item.className = "legend-item"; item.style.setProperty("--swatch", color); item.innerHTML = "<i></i>"; item.append(document.createTextNode(name)); legend.append(item); }
   }
   if (groups.size > 8) { const more = document.createElement("span"); more.className = "legend-item"; more.textContent = `+${groups.size - 8} more`; legend.append(more); }
@@ -171,7 +242,20 @@ function renderTable(rows) {
   for (const row of newest.slice(0, 100)) {
     const tr = document.createElement("tr");
     const cells = [dateLabel(row.observation_date), row.country_name || row.country_code || "Unspecified area", `${number.format(row.rate_value)}${row.unit === "percent" ? "%" : ` ${row.unit || ""}`}`.trim(), row.rate_name || row.rate_identifier || "—", row.source_name || row.source_id || "—"];
-    cells.forEach((value, index) => { const td = document.createElement("td"); td.textContent = value; if (index === 0) td.className = "date-cell"; if (index === 2) td.className = "rate-value"; tr.append(td); });
+    cells.forEach((value, index) => {
+      const td = document.createElement("td");
+      if (index === 4 && row.source_url && /^https?:\/\//i.test(row.source_url)) {
+        const link = document.createElement("a");
+        link.href = row.source_url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = value;
+        td.append(link);
+      } else td.textContent = value;
+      if (index === 0) td.className = "date-cell";
+      if (index === 2) td.className = "rate-value";
+      tr.append(td);
+    });
     body.append(tr);
   }
   byId("table-limit").textContent = newest.length > 100 ? `Showing the latest 100 of ${number.format(newest.length)} filtered observations. Download CSV for the full selection.` : "";
@@ -179,9 +263,32 @@ function renderTable(rows) {
 
 function downloadCsv() {
   const columns = ["observation_date", "country_name", "country_code", "rate_name", "rate_identifier", "rate_value", "unit", "currency", "source_name", "source_id", "source_series_id", "source_url"];
-  const quote = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const quote = (value) => {
+    const text = String(value ?? "");
+    const safe = /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+    return "\"" + safe.replaceAll("\"", "\"\"") + "\"";
+  };
   const csv = [columns.join(","), ...state.rows.map((row) => columns.map((key) => quote(row[key])).join(","))].join("\r\n");
   const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); link.download = "datarabbit-filtered-rates.csv"; link.click(); URL.revokeObjectURL(link.href);
+}
+
+function setDatePreset(preset) {
+  const latest = state.catalog.datasets.reduce((max, item) => item.latest_date && item.latest_date > max ? item.latest_date : max, "");
+  if (!latest || preset === "max") {
+    byId("filter-from").value = "";
+    byId("filter-to").value = "";
+  } else {
+    const end = new Date(latest + "T00:00:00Z");
+    const years = preset === "1y" ? 1 : 3;
+    const start = new Date(Date.UTC(end.getUTCFullYear() - years, end.getUTCMonth(), end.getUTCDate()));
+    byId("filter-from").value = start.toISOString().slice(0, 10);
+    byId("filter-to").value = latest;
+  }
+  for (const button of document.querySelectorAll("[data-range]")) {
+    const active = button.dataset.range === preset;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
 }
 
 async function refresh() {
@@ -192,8 +299,21 @@ async function refresh() {
 async function start() {
   try {
     [state.catalog, state.coverage] = await Promise.all([getJson(new URL("catalog.json", DATA_ROOT)), getJson(new URL("coverage.json", DATA_ROOT))]);
-    updateSummary(); renderSources(); populateFilters();
+    updateSummary(); renderSources();
+    await loadCatalogRows();
+    populateFilters();
     for (const id of ["filter-country", "filter-source", "filter-category", "filter-series", "filter-from", "filter-to"]) byId(id).addEventListener("change", refresh);
+    for (const id of ["filter-from", "filter-to"]) byId(id).addEventListener("change", () => {
+      for (const button of document.querySelectorAll("[data-range]")) {
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed", "false");
+      }
+    });
+    for (const button of document.querySelectorAll("[data-range]")) button.addEventListener("click", () => {
+      setDatePreset(button.dataset.range);
+      refresh();
+    });
+    setDatePreset("3y");
     byId("download-csv").addEventListener("click", downloadCsv);
     await refresh();
   } catch (error) {
@@ -205,3 +325,4 @@ async function start() {
 }
 
 start();
+

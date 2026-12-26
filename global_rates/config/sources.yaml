@@ -102,13 +102,13 @@ sources:
     geographic_coverage: United Kingdom and series-specific jurisdictions
     update_frequency: series-specific; official Bank Rate page updates on business days
     historical_period: series-specific
-    data_license: UK Open Government Licence v3.0 for Database except excluded series
+    data_license: UK Open Government Licence v3.0 for Bank Database data, excluding selected exchange-rate and third-party series
     license_url: https://www.bankofengland.co.uk/legal
-    redistribution_status: allowed_by_series_after_exclusions_check
+    redistribution_status: allowed_with_attribution_unmodified
     collection_method: documented IADB CSV or XML export
     adapter: central_banks
-    last_successful_collection: null
-    source_status: live_fetch_verified_series_configured
+    last_successful_collection: "2026-12-26T00:36:40+00:00"
+    source_status: live_fetch_verified
   boc:
     name: Bank of Canada Valet
     institution: Bank of Canada
@@ -181,3 +181,4 @@ sources:
     adapter: central_banks
     last_successful_collection: null
     source_status: registered
+

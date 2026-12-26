@@ -53,3 +53,5 @@ central_banks:
       frequency: monthly
       unit: percent
       redistribution_status: verified_allowed
+      licence: UK Open Government Licence v3.0; source: Bank of England; data reproduced unchanged
+

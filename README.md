@@ -21,6 +21,12 @@ DataRabbit collects, validates and publishes rate observations with their source
 
 This status table is intentionally conservative. Source availability is not the same as confirmed country coverage.
 
+## Investor overview
+
+DataRabbit is an early product prototype exploring a source-aware data and analysis layer for global interest rates. Current public evidence is a live static dashboard with 7,739 attributed observations across the Euro area and United Kingdom, plus the collector and rights-gating code in this repository. The planned commercial paths are research workspaces, API access and governed enterprise feeds; these remain hypotheses until validated with design partners.
+
+The [investor brief](https://auchit-sawai.github.io/DataRabbit/investors.html) lays out the angel funding thesis and what an initial round could accelerate. It does not make claims about customers, revenue, market size or forecasts.
+
 ## Architecture
 
 ```text
@@ -43,7 +49,7 @@ The schema supports central-bank policy rates, overnight and benchmark rates, de
 
 ## Quick start
 
-The [Global Rates dashboard](https://auchit-sawai.github.io/DataRabbit/) reads the coverage catalog and permitted observations published with this repository.
+The [Global Rates dashboard](https://auchit-sawai.github.io/DataRabbit/) reads the coverage catalog and permitted observations published with this repository. The [investor overview](https://auchit-sawai.github.io/DataRabbit/investors.html) summarizes the current prototype and angel funding thesis.
 
 ```powershell
 py -m venv .venv
@@ -96,8 +102,13 @@ The command supports all sources or one source, category selection, date bounds,
 
 ## Licensing and limitations
 
-The repository's source code does not grant rights over collected datasets. Each source and, where required, each series has its own terms. The BIS permits reproduction of its statistics with attribution but separately constrains use of its API. World Bank reuse is generally CC BY 4.0 unless the data or indicator metadata says otherwise. ECB public statistics may be reused with attribution and without modifying the statistics; third-party material is excluded. FRED requires an API key and puts responsibility for third-party series rights on the user. RBI's DBIE offers downloads, but the material reviewed so far does not establish blanket redistribution permission.
+The repository's source code does not grant rights over collected datasets. Each source and, where required, each series has its own terms. The BIS permits reproduction of its statistics with attribution but separately constrains use of its API. World Bank reuse is generally CC BY 4.0 unless the data or indicator metadata says otherwise. ECB public statistics may be reused with attribution and without modifying the statistics; third-party material is excluded. Bank of England Database data is available under the UK Open Government Licence v3.0, with selected exchange-rate and third-party series excluded. FRED requires an API key and puts responsibility for third-party series rights on the user. RBI's DBIE offers downloads, but the material reviewed so far does not establish blanket redistribution permission.
 
-No dataset is committed until its applicable terms have been recorded and checked. Please see [the source review](docs/source-research.md) and [the architecture assessment](docs/architecture.md).
+No dataset is committed until its applicable terms have been recorded and checked. No software licence is declared for this source repository: public visibility does not grant code reuse rights. Please see [the source review](docs/source-research.md) and [the architecture assessment](docs/architecture.md).
 
 DataRabbit is an independent project. It is not endorsed by the BIS, World Bank, ECB, Federal Reserve Bank of St. Louis, RBI or any other source institution.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, source rights gates and contribution guidance. The current commercialization checkpoints are in [commercial readiness](docs/commercial-readiness.md).
+

@@ -45,6 +45,17 @@ def build_coverage(root: Path, registry_path: Path, failed_collectors: list[str]
             "source_id": source_id,
             "name": source.get("name"),
             "status": source.get("source_status", "unknown"),
+            "institution": source.get("institution"),
+            "official_website": source.get("official_website"),
+            "api_endpoint": source.get("api_endpoint"),
+            "api_docs": source.get("api_docs"),
+            "authentication": source.get("authentication"),
+            "geographic_coverage": source.get("geographic_coverage"),
+            "update_frequency": source.get("update_frequency"),
+            "historical_period": source.get("historical_period"),
+            "data_license": source.get("data_license"),
+            "license_url": source.get("license_url"),
+            "collection_method": source.get("collection_method"),
             "observations": len(records),
             "categories": sorted({r.get("rate_category") for r in records if r.get("rate_category")}),
             "historical_start": min(dates) if dates else None,
@@ -153,3 +164,4 @@ def write_catalog(root: Path) -> dict[str, Any]:
     if not target.exists() or target.read_text(encoding="utf-8") != content:
         target.write_text(content, encoding="utf-8")
     return catalog
+

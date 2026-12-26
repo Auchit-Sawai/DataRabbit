@@ -35,6 +35,13 @@ The source matrix and official endpoints are in [source research](source-researc
 9. Add the scheduled workflow after real endpoint checks.
 10. Generate coverage reports, finish tests and update this assessment with evidence.
 
-## Current phase evidence
+## Current product evidence ? 2026-12-26
 
-The repository architecture was confirmed empty before implementation. Source findings and API sample checks are documented in the linked research notes. A static dashboard now reads a generated catalog and committed records; no observations are represented as collected while the catalog is empty.
+- The public dashboard reads a generated catalog and source registry from static JSON and displays only committed observations.
+- The public snapshot contains 7,739 observations across the Euro area and United Kingdom: three ECB daily policy rates and one Bank of England monthly Bank Rate series.
+- The dashboard supports source, country/area, category, exact-series and date-window filters; charting; per-series summary metrics; source links; and CSV export.
+- Rights status is visible beside source coverage. Sources with unresolved redistribution terms remain gated from published records.
+- Scheduled collection is still gated. The manual update workflow remains the current operating path.
+
+The source matrix, live-check record and rights basis are documented in [source research](source-research.md). Commercial use cases and pricing remain hypotheses; no customer or revenue evidence has been published.
+

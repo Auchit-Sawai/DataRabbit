@@ -1,8 +1,99 @@
 {
   "schema_version": 1,
-  "dataset_count": 7,
-  "observation_count": 7656,
+  "dataset_count": 14,
+  "observation_count": 7739,
   "datasets": [
+    {
+      "path": "processed/boe/central_bank_policy/GBR/2020.json",
+      "source_id": "boe",
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "IUMBEDR",
+      "rate_name": "Official Bank Rate (end of month)",
+      "currency": "GBP",
+      "row_count": 12,
+      "first_date": "2020-01-31",
+      "latest_date": "2020-12-31"
+    },
+    {
+      "path": "processed/boe/central_bank_policy/GBR/2021.json",
+      "source_id": "boe",
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "IUMBEDR",
+      "rate_name": "Official Bank Rate (end of month)",
+      "currency": "GBP",
+      "row_count": 12,
+      "first_date": "2021-01-31",
+      "latest_date": "2021-12-31"
+    },
+    {
+      "path": "processed/boe/central_bank_policy/GBR/2022.json",
+      "source_id": "boe",
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "IUMBEDR",
+      "rate_name": "Official Bank Rate (end of month)",
+      "currency": "GBP",
+      "row_count": 12,
+      "first_date": "2022-01-31",
+      "latest_date": "2022-12-31"
+    },
+    {
+      "path": "processed/boe/central_bank_policy/GBR/2023.json",
+      "source_id": "boe",
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "IUMBEDR",
+      "rate_name": "Official Bank Rate (end of month)",
+      "currency": "GBP",
+      "row_count": 12,
+      "first_date": "2023-01-31",
+      "latest_date": "2023-12-31"
+    },
+    {
+      "path": "processed/boe/central_bank_policy/GBR/2024.json",
+      "source_id": "boe",
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "IUMBEDR",
+      "rate_name": "Official Bank Rate (end of month)",
+      "currency": "GBP",
+      "row_count": 12,
+      "first_date": "2024-01-31",
+      "latest_date": "2024-12-31"
+    },
+    {
+      "path": "processed/boe/central_bank_policy/GBR/2025.json",
+      "source_id": "boe",
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "IUMBEDR",
+      "rate_name": "Official Bank Rate (end of month)",
+      "currency": "GBP",
+      "row_count": 12,
+      "first_date": "2025-01-31",
+      "latest_date": "2025-12-31"
+    },
+    {
+      "path": "processed/boe/central_bank_policy/GBR/2026.json",
+      "source_id": "boe",
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "IUMBEDR",
+      "rate_name": "Official Bank Rate (end of month)",
+      "currency": "GBP",
+      "row_count": 11,
+      "first_date": "2026-01-31",
+      "latest_date": "2026-11-30"
+    },
     {
       "path": "processed/ecb/central_bank_policy/UNK/2020.json",
       "source_id": "ecb",
@@ -96,3 +187,4 @@
     }
   ]
 }
+

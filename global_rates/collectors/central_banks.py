@@ -75,7 +75,10 @@ def parse_boe_csv(body: str, *, series: dict[str, Any], source_url: str,
             observation_date=parsed.isoformat(), effective_date=None, publication_date=None,
             collection_timestamp=timestamp, source_name="Bank of England Database", source_id="boe",
             source_url=source_url, source_series_id=series["series_code"], frequency=series.get("frequency"),
-            licence="UK Open Government Licence v3.0 unless the series is excluded; verify before storage",
+            licence=series.get(
+                "licence",
+                "UK Open Government Licence v3.0; source: Bank of England; data reproduced unchanged",
+            ),
             original_value=original,
         ))
     return result
@@ -101,3 +104,4 @@ def collect_boe(series: list[dict[str, Any]], *, start_date: str | None = None,
         response.raise_for_status()
         result.extend(parse_boe_csv(response.text, series=item, source_url=response.url))
     return result
+

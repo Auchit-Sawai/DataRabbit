@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233b32">
+  <meta name="description" content="DataRabbit is building a source-aware data and analysis layer for global interest rates. Explore the working product and angel funding thesis.">
+  <meta property="og:title" content="DataRabbit | Investor overview">
+  <meta property="og:description" content="A source-aware data and analysis layer for global interest rates.">
+  <title>DataRabbit | Investor overview</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="investors.css">
+</head>
+<body class="investor-page">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="DataRabbit Global Rates home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DATARABBIT <b>/</b> INVESTOR BRIEF</span>
+    </a>
+    <nav class="investor-nav-links" aria-label="Investor page navigation">
+      <a href="index.html">Live product <span aria-hidden="true">&#8599;</span></a>
+      <a href="https://github.com/Auchit-Sawai/DataRabbit" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">&#8599;</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="investor-hero">
+      <div class="investor-hero-inner">
+        <div class="investor-hero-copy">
+          <div class="funding-tag"><span></span> PRE-SEED &middot; SEEKING ANGEL PARTNERS</div>
+          <p class="eyebrow">The source-aware rates layer</p>
+          <h1>Make market rates<br><em>ready for decisions.</em></h1>
+          <p class="investor-lead">DataRabbit is building a clean, traceable way to explore official interest-rate history across publishers, markets and series.</p>
+          <div class="hero-buttons">
+            <a class="button button-lime" href="index.html">Explore the live product <span aria-hidden="true">&#8599;</span></a>
+            <a class="hero-text-link" href="#funding">Angel funding thesis <span aria-hidden="true">&#8595;</span></a>
+          </div>
+        </div>
+        <div class="hero-data-card" aria-label="Current prototype snapshot">
+          <div class="card-topline"><span>LIVE PROTOTYPE</span><span>DATA SNAPSHOT</span></div>
+          <div class="hero-stat"><strong>7,739</strong><span>source-attributed observations</span></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat-pair">
+            <div><strong>2</strong><span>areas covered</span></div>
+            <div><strong>2</strong><span>official publishers</span></div>
+          </div>
+          <div class="snapshot-label"><span class="status-dot ready"></span> ECB through 26 Dec 2026 <b>&middot;</b> BoE through 30 Nov 2026</div>
+          <a class="snapshot-link" href="index.html#sources">Open source register <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    </section>
+
+    <div class="investor-content">
+      <section class="thesis-grid" aria-labelledby="thesis-title">
+        <div class="section-intro">
+          <p class="eyebrow">01 / Opportunity hypothesis</p>
+          <h2 id="thesis-title">Useful rate data is still a workflow.</h2>
+          <p>Official rates are published across different portals, formats and update cycles. Analysts must reconcile series identity and timing before they can compare markets with confidence.</p>
+        </div>
+        <div class="friction-list">
+          <article><span>01</span><div><h3>Scattered by publisher</h3><p>Central banks each expose their own identifiers, formats and history windows.</p></div></article>
+          <article><span>02</span><div><h3>Easy to compare the wrong thing</h3><p>Frequency, geography, units and series definitions need to travel with every value.</p></div></article>
+          <article><span>03</span><div><h3>Access is not permission</h3><p>Teams need reuse conditions attached before data can move into a product or workflow.</p></div></article>
+        </div>
+      </section>
+
+      <section class="product-proof" aria-labelledby="proof-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / Built and running</p><h2 id="proof-title">A working data foundation.</h2></div>
+          <a class="text-link" href="index.html">Open the analysis desk <span aria-hidden="true">&#8599;</span></a>
+        </div>
+        <div class="proof-grid">
+          <article class="proof-card proof-dark"><span>01 / COLLECT</span><h3>Independent source adapters</h3><p>ECB and Bank of England data flow into separate, source-aware collectors.</p><b>2 publishers &middot; 4 series</b></article>
+          <article class="proof-card"><span>02 / PRESERVE</span><h3>Values keep their lineage</h3><p>Observations retain publisher, series code, dates, units, source URL and original value.</p><b>7,739 observations</b></article>
+          <article class="proof-card"><span>03 / ANALYSE</span><h3>Compare with context</h3><p>Filter and chart rates, inspect source records, calculate descriptive metrics and export CSV.</p><b>Public live dashboard</b></article>
+          <article class="proof-card"><span>04 / GOVERN</span><h3>Rights gate the pipeline</h3><p>Sources with incomplete redistribution review stay visible in the register but out of published data.</p><b>Publisher terms linked</b></article>
+        </div>
+      </section>
+
+      <section class="product-loop" aria-label="DataRabbit product flow">
+        <div><p class="eyebrow">One path from source to signal</p><h2>Trace every step.<br><em>Keep the meaning.</em></h2></div>
+        <div class="loop-steps">
+          <article><span>01</span><strong>Official source</strong><small>Verified publisher + series</small></article><i aria-hidden="true">&#8594;</i>
+          <article><span>02</span><strong>Normalized record</strong><small>Date, value + provenance</small></article><i aria-hidden="true">&#8594;</i>
+          <article><span>03</span><strong>Analysis surface</strong><small>Compare, inspect + export</small></article>
+        </div>
+      </section>
+
+      <section class="funding-section" id="funding" aria-labelledby="funding-title">
+        <div class="funding-copy">
+          <p class="eyebrow">03 / Angel funding thesis</p>
+          <h2 id="funding-title">Back the connective layer for rates.</h2>
+          <p>Angel capital would accelerate broader official-source coverage, a stable data API and alerting, plus structured design-partner pilots with research and treasury teams.</p>
+          <a class="button button-lime" href="https://github.com/Auchit-Sawai" target="_blank" rel="noreferrer">Start an investor conversation <span aria-hidden="true">&#8599;</span></a>
+          <small class="funding-detail">Seeking angel partners. Round size and investment structure are not yet published.</small>
+        </div>
+        <div class="use-of-funds">
+          <p class="eyebrow">What funding unlocks</p>
+          <article><span>01</span><div><b>Coverage</b><small>Clear and add more policy, lending and benchmark series.</small></div></article>
+          <article><span>02</span><div><b>Product</b><small>Ship API access, revisions, freshness signals and alerts.</small></div></article>
+          <article><span>03</span><div><b>Validation</b><small>Recruit design partners and prove a repeatable paid workflow.</small></div></article>
+          <article><span>04</span><div><b>Readiness</b><small>Resolve commercial, licensing, security and brand requirements.</small></div></article>
+        </div>
+      </section>
+
+      <section class="commercial-section" aria-labelledby="commercial-title">
+        <div><p class="eyebrow">04 / Commercial hypotheses</p><h2 id="commercial-title">Start with recurring workflows.</h2><p>Potential customers are rate-sensitive research, treasury, risk and investment teams. These segments and pricing paths are hypotheses for discovery, not validated demand.</p></div>
+        <div class="model-list">
+          <article><span>01</span><div><b>Research workspace</b><small>Seats for charting, watchlists and source-backed exports</small></div><em>Hypothesis</em></article>
+          <article><span>02</span><div><b>Data API</b><small>Programmatic access with stable IDs, freshness and revision history</small></div><em>Hypothesis</em></article>
+          <article><span>03</span><div><b>Enterprise feed</b><small>Governed delivery into models, dashboards and internal systems</small></div><em>Hypothesis</em></article>
+        </div>
+      </section>
+
+      <section class="investor-footnote">
+        <div><p class="eyebrow">Evidence and stage</p><p>This is an early product prototype. No customer, revenue, market-size or forecast metrics are presented in this brief. No source-code licence is declared yet; third-party data terms are tracked separately. The current public evidence is the live dashboard, source register and repository.</p></div>
+        <a href="docs/source-research.md">Read source research <span aria-hidden="true">&#8599;</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer><span>DATARABBIT <b>/</b> INVESTOR OVERVIEW</span><span>Product thesis &middot; evidence-led snapshot</span><a href="index.html">Back to Global Rates <span aria-hidden="true">&#8599;</span></a></footer>
+</body>
+</html>
+

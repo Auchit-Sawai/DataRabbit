@@ -19,6 +19,7 @@
       <span class="status-pill"><span class="status-dot"></span><span id="data-status">Loading data</span></span>
       <a class="repo-link" href="https://github.com/Auchit-Sawai/DataRabbit" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a>
     </div>
+      <a class="repo-link investor-nav" href="investors.html">For investors <span aria-hidden="true">&#8599;</span></a>
   </header>
 
   <main id="top">
@@ -57,6 +58,13 @@
         <label class="date-filter">To<input id="filter-to" type="date"></label>
       </div>
 
+      <div class="range-presets" role="group" aria-label="Chart date range">
+        <span>Window</span>
+        <button type="button" data-range="1y" aria-pressed="false">1 year</button>
+        <button type="button" data-range="3y" aria-pressed="true">3 years</button>
+        <button type="button" data-range="max" aria-pressed="false">Full history</button>
+      </div>
+
       <div class="analysis-grid">
         <article class="panel chart-panel">
           <div class="panel-heading"><div><p class="eyebrow">Observed values · percent</p><h3>Rate history</h3></div><span id="chart-count" class="muted-count">0 points</span></div>
@@ -66,6 +74,7 @@
         <div class="insight-stack">
           <article class="insight-card"><span>Latest selected rate</span><strong id="selected-latest">—</strong><small id="selected-latest-detail">Choose a series with saved data</small></article>
           <article class="insight-card"><span>Selected period average</span><strong id="selected-average">—</strong><small>Arithmetic mean of visible observations</small></article>
+          <article class="insight-card"><span>Period change</span><strong id="selected-change">&mdash;</strong><small id="selected-change-detail">Change across the selected period</small></article>
           <article class="insight-card"><span>Selected period range</span><strong id="selected-range">—</strong><small id="selected-range-detail">Minimum to maximum</small></article>
           <p class="analysis-note">Analysis is descriptive. Values are not adjusted, interpolated or forecast.</p>
         </div>
@@ -81,10 +90,15 @@
     <section id="sources" class="source-section">
       <div class="section-heading"><div><p class="eyebrow">Provenance first</p><h2>Source register</h2></div><a class="text-link" href="https://github.com/Auchit-Sawai/DataRabbit/blob/main/docs/source-research.md" target="_blank" rel="noreferrer">Research notes <span aria-hidden="true">↗</span></a></div>
       <div id="source-list" class="source-list"><p class="loading-note">Loading source register…</p></div>
-      <p class="source-disclaimer">A successful API request does not by itself clear data for redistribution. Coverage counts only records committed to the processed data folder.</p>
+      <p class="source-disclaimer">A successful API request does not by itself clear data for redistribution. Coverage counts only records committed to the processed data folder. Derived summaries are DataRabbit calculations; source values remain attributed to their publishers.</p>
+    </section>
+    <section class="investor-banner" aria-label="Investor overview">
+      <div><p class="eyebrow">The next chapter</p><h2>Make the rates layer usable.</h2><p>We are building toward a source-aware data product for teams that need reliable, comparable rate history.</p></div>
+      <a class="button button-dark" href="investors.html">Read the investor brief <span aria-hidden="true">&#8599;</span></a>
     </section>
   </main>
 
-  <footer><span>DATARABBIT <b>/</b> GLOBAL RATES</span><span>Source-attributed observations · no forecasts</span><a href="https://github.com/Auchit-Sawai/DataRabbit" target="_blank" rel="noreferrer">Built in the open <span aria-hidden="true">↗</span></a></footer>
+  <footer><a href="investors.html">Investor brief <span aria-hidden="true">&#8599;</span></a><span>DATARABBIT <b>/</b> GLOBAL RATES</span><span>Source-attributed data · descriptive analysis</span><a href="https://github.com/Auchit-Sawai/DataRabbit" target="_blank" rel="noreferrer">Built in the open <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
+
