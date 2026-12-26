@@ -11,9 +11,10 @@ DataRabbit collects, validates and publishes rate observations with their source
 | Area | Current state |
 | --- | --- |
 | Shared observation schema, validation and revision-aware storage | Implemented |
-| BIS central bank policy rates | Implemented; live endpoint verification pending |
-| World Bank interest-rate indicators | Implemented; indicator-level redistribution review required before committing observations |
-| ECB, FRED, Bank of Canada and Bank of England adapters | Implemented; source-specific gating and live checks are recorded below |
+| BIS central bank policy rates | Implemented; three live requests returned HTTP 503 |
+| World Bank interest-rate indicators | Live fetch verified; sample observations remain gated pending indicator-level redistribution review |
+| ECB and central-bank adapters | Partial live checks returned sample rows; source-specific collection and storage limits are documented below |
+| FRED | Adapter implemented; API key and per-series redistribution review required |
 | Historical observations | None committed yet |
 | Daily GitHub Actions workflow | Added; scheduled runs are gated off until source checks pass |
 
