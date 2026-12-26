@@ -1,6 +1,98 @@
 {
   "schema_version": 1,
-  "dataset_count": 0,
-  "observation_count": 0,
-  "datasets": []
+  "dataset_count": 7,
+  "observation_count": 7656,
+  "datasets": [
+    {
+      "path": "processed/ecb/central_bank_policy/UNK/2020.json",
+      "source_id": "ecb",
+      "country_code": null,
+      "country_name": "Euro area",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "DFR",
+      "rate_name": "ECB deposit facility rate",
+      "currency": "EUR",
+      "row_count": 1098,
+      "first_date": "2020-01-01",
+      "latest_date": "2020-12-31"
+    },
+    {
+      "path": "processed/ecb/central_bank_policy/UNK/2021.json",
+      "source_id": "ecb",
+      "country_code": null,
+      "country_name": "Euro area",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "DFR",
+      "rate_name": "ECB deposit facility rate",
+      "currency": "EUR",
+      "row_count": 1095,
+      "first_date": "2021-01-01",
+      "latest_date": "2021-12-31"
+    },
+    {
+      "path": "processed/ecb/central_bank_policy/UNK/2022.json",
+      "source_id": "ecb",
+      "country_code": null,
+      "country_name": "Euro area",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "DFR",
+      "rate_name": "ECB deposit facility rate",
+      "currency": "EUR",
+      "row_count": 1095,
+      "first_date": "2022-01-01",
+      "latest_date": "2022-12-31"
+    },
+    {
+      "path": "processed/ecb/central_bank_policy/UNK/2023.json",
+      "source_id": "ecb",
+      "country_code": null,
+      "country_name": "Euro area",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "DFR",
+      "rate_name": "ECB deposit facility rate",
+      "currency": "EUR",
+      "row_count": 1095,
+      "first_date": "2023-01-01",
+      "latest_date": "2023-12-31"
+    },
+    {
+      "path": "processed/ecb/central_bank_policy/UNK/2024.json",
+      "source_id": "ecb",
+      "country_code": null,
+      "country_name": "Euro area",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "DFR",
+      "rate_name": "ECB deposit facility rate",
+      "currency": "EUR",
+      "row_count": 1098,
+      "first_date": "2024-01-01",
+      "latest_date": "2024-12-31"
+    },
+    {
+      "path": "processed/ecb/central_bank_policy/UNK/2025.json",
+      "source_id": "ecb",
+      "country_code": null,
+      "country_name": "Euro area",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "DFR",
+      "rate_name": "ECB deposit facility rate",
+      "currency": "EUR",
+      "row_count": 1095,
+      "first_date": "2025-01-01",
+      "latest_date": "2025-12-31"
+    },
+    {
+      "path": "processed/ecb/central_bank_policy/UNK/2026.json",
+      "source_id": "ecb",
+      "country_code": null,
+      "country_name": "Euro area",
+      "rate_category": "central_bank_policy",
+      "rate_identifier": "DFR",
+      "rate_name": "ECB deposit facility rate",
+      "currency": "EUR",
+      "row_count": 1080,
+      "first_date": "2026-01-01",
+      "latest_date": "2026-12-26"
+    }
+  ]
 }

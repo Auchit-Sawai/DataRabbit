@@ -3,15 +3,16 @@
 Generated from committed observation files.
 
 - Confirmed countries: **0**
-- Observations: **0**
-- Categories: none
-- Sources with observations: none
+- Countries and areas: **1**
+- Observations: **7656**
+- Categories: central_bank_policy
+- Sources with observations: ecb
 
-## Countries
+## Countries and areas
 
-| Country | Code | Rows | First date | Latest date | Sources |
+| Country or area | ISO3 | Rows | First date | Latest date | Sources |
 |---|---:|---:|---|---|---|
-| No committed observations | — | 0 | — | — | — |
+| Euro area | — | 7656 | 2020-01-01 | 2026-12-26 | ecb |
 
 ## Source status
 
@@ -19,7 +20,7 @@ Generated from committed observation files.
 |---|---|---:|---|
 | Bank for International Settlements | implemented_live_check_http_503 | 0 | allowed_with_attribution |
 | World Bank Indicators API, World Development Indicators | live_fetch_verified_persistence_gated | 0 | review_each_indicator |
-| European Central Bank Data Portal | live_fetch_verified | 0 | allowed_with_attribution_unmodified |
+| European Central Bank Data Portal | live_fetch_verified | 7656 | allowed_with_attribution_unmodified |
 | Federal Reserve Economic Data | registered_secret_and_rights_review_required | 0 | review_each_series |
 | Reserve Bank of India Database on Indian Economy | pending | 0 | pending_confirmation |
 | Bank of England Database | live_fetch_verified_series_configured | 0 | allowed_by_series_after_exclusions_check |
