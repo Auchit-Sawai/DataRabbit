@@ -1,0 +1,139 @@
+{
+  "confirmed_coverage": {
+    "countries": [],
+    "country_count": 0,
+    "sources_with_observations": [],
+    "rate_categories": [],
+    "observation_count": 0
+  },
+  "source_registry": [
+    {
+      "source_id": "bis",
+      "name": "Bank for International Settlements",
+      "status": "implemented_live_check_http_503",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "allowed_with_attribution"
+    },
+    {
+      "source_id": "worldbank",
+      "name": "World Bank Indicators API, World Development Indicators",
+      "status": "live_fetch_verified_persistence_gated",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "review_each_indicator"
+    },
+    {
+      "source_id": "ecb",
+      "name": "European Central Bank Data Portal",
+      "status": "live_fetch_verified",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "allowed_with_attribution_unmodified"
+    },
+    {
+      "source_id": "fred",
+      "name": "Federal Reserve Economic Data",
+      "status": "registered_secret_and_rights_review_required",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "review_each_series"
+    },
+    {
+      "source_id": "rbi",
+      "name": "Reserve Bank of India Database on Indian Economy",
+      "status": "pending",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "pending_confirmation"
+    },
+    {
+      "source_id": "boe",
+      "name": "Bank of England Database",
+      "status": "live_fetch_verified_series_configured",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "allowed_by_series_after_exclusions_check"
+    },
+    {
+      "source_id": "boc",
+      "name": "Bank of Canada Valet",
+      "status": "live_fetch_verified_persistence_gated",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "review_terms_per_dataset"
+    },
+    {
+      "source_id": "boj",
+      "name": "Bank of Japan Time-Series Data Search",
+      "status": "registered",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "review_terms_per_dataset"
+    },
+    {
+      "source_id": "snb",
+      "name": "Swiss National Bank Data Portal",
+      "status": "registered",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "noncommercial_only_pending"
+    },
+    {
+      "source_id": "mas",
+      "name": "Monetary Authority of Singapore Statistics APIs",
+      "status": "registered",
+      "observations": 0,
+      "categories": [],
+      "historical_start": null,
+      "latest_observation": null,
+      "last_successful_collection": null,
+      "redistribution_status": "allowed_with_attribution_subject_to_exclusions"
+    }
+  ],
+  "failed_collectors": [],
+  "missing_datasets": [
+    "bis",
+    "worldbank",
+    "ecb",
+    "fred",
+    "rbi",
+    "boe",
+    "boc",
+    "boj",
+    "snb",
+    "mas"
+  ],
+  "coverage_limitations": [
+    "Only observations present in global_rates/data/processed are counted.",
+    "Registered or planned sources are not reported as covered.",
+    "Dataset reuse restrictions may prevent observations from being committed."
+  ]
+}

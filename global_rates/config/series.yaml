@@ -1,0 +1,55 @@
+version: 1
+bis:
+  # BIS WS_CBPOL data-flow key: frequency.country. Add keys only after verifying them against BIS availability.
+  series_keys: [M.US, M.GB, M.JP, M.CA, M.AU, M.CH, M.IN, M.SG, M.XM]
+worldbank:
+  # Each indicator's source metadata must be reviewed before enabling repository persistence.
+  indicators: [FR.INR.DPST, FR.INR.LEND, FR.INR.LNDP, FR.INR.RINR]
+ecb:
+  # Verified ECB Financial Market Data flow keys for the three key policy rates.
+  series:
+    - dataset: FM
+      key: D.U2.EUR.4F.KR.DFR.LEV
+      rate_category: central_bank_policy
+      rate_identifier: DFR
+      rate_name: ECB deposit facility rate
+      country_name: Euro area
+      country_code: null
+      currency: EUR
+      frequency: daily
+    - dataset: FM
+      key: D.U2.EUR.4F.KR.MRR_FR.LEV
+      rate_category: central_bank_policy
+      rate_identifier: MRR_FR
+      rate_name: ECB main refinancing operations fixed rate
+      country_name: Euro area
+      country_code: null
+      currency: EUR
+      frequency: daily
+    - dataset: FM
+      key: D.U2.EUR.4F.KR.MLFR.LEV
+      rate_category: central_bank_policy
+      rate_identifier: MLFR
+      rate_name: ECB marginal lending facility rate
+      country_name: Euro area
+      country_code: null
+      currency: EUR
+      frequency: daily
+fred:
+  # Do not add a series until its terms and redistribution rights have been checked.
+  series: []
+central_banks:
+  boc:
+    - series_id: V39079
+      rate_category: central_bank_policy
+      rate_name: Target for the overnight rate
+      frequency: daily
+      unit: percent
+      redistribution_status: review_required
+  boe:
+    - series_code: IUMBEDR
+      rate_category: central_bank_policy
+      rate_name: Official Bank Rate (end of month)
+      frequency: monthly
+      unit: percent
+      redistribution_status: verified_allowed

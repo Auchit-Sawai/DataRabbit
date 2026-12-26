@@ -1,0 +1,66 @@
+name: Global rates data update
+
+on:
+  schedule:
+    - cron: "23 05 * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Collector to run
+        type: choice
+        options: [all, bis, worldbank, ecb, fred, central_banks]
+        default: all
+      backfill:
+        description: Request full available history
+        type: boolean
+        default: false
+
+concurrency:
+  group: global-rates-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    # Scheduled runs stay disabled until endpoint and redistribution checks pass.
+    # Manual runs remain available for deliberate verification.
+    if: github.event_name == 'workflow_dispatch' || vars.GLOBAL_RATES_ENABLE_SCHEDULED_COLLECTION == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project
+        run: python -m pip install -e ".[test]"
+      - name: Collect source data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          SOURCE="${{ inputs.source || 'all' }}"
+          if [ "${{ inputs.backfill || 'false' }}" = "true" ]; then
+            python -m global_rates.scripts.collect_all --source "$SOURCE" --backfill
+          else
+            python -m global_rates.scripts.collect_all --source "$SOURCE" --incremental
+          fi
+      - name: Validate observations
+        run: python -m global_rates.scripts.collect_all --validate-only
+      - name: Commit changed data and coverage
+        run: |
+          if git diff --quiet; then
+            echo "No dataset changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add global_rates/data
+          git commit -m "Update global interest-rate datasets"
+          git push

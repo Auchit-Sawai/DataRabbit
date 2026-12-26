@@ -1,0 +1,16 @@
+.venv/
+.tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+global_rates/data/raw/*
+global_rates/data/metadata/runs/*
+!global_rates/data/raw/.gitkeep
+!global_rates/data/metadata/runs/.gitkeep
