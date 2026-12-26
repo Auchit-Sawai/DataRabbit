@@ -15,7 +15,7 @@ DataRabbit collects, validates and publishes rate observations with their source
 | World Bank interest-rate indicators | Live fetch verified; sample observations remain gated pending indicator-level redistribution review |
 | ECB and central-bank adapters | Partial live checks returned sample rows; source-specific collection and storage limits are documented below |
 | FRED | Adapter implemented; API key and per-series redistribution review required |
-| Historical observations | None committed yet |
+| Historical observations | 7,656 ECB policy-rate observations, 2020-01-01 through 2026-12-26; details are shown in the dashboard |
 | Dashboard | Static country, source, category and series filters; rate chart, summary metrics and CSV export |
 | Daily GitHub Actions workflow | Added; scheduled runs are gated off until source checks pass |
 
