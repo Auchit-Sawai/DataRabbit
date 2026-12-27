@@ -6,7 +6,8 @@ Snapshot date: 2026-12-27
 
 - A public dashboard with six views, built from 900,510 published observations in 214 series.
 - Four official publishers, with reuse terms recorded for each.
-- Open data files, a revision log, automated tests and a daily refresh workflow.
+- A page per economy, a weekly brief, a feed of rate moves, embeddable charts and a watchlist kept in the browser.
+- Open data files with documentation, a status for every series, a revision log, automated tests and a daily refresh workflow.
 
 ## Product hypotheses to validate
 

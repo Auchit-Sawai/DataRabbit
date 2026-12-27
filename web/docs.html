@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Data API | DataRabbit</title>
+  <meta name="description" content="Load policy rates, inflation, yield curves and borrowing costs as plain JSON and CSV files. No key needed.">
+  <link rel="canonical" href="https://auchit-sawai.github.io/DataRabbit/docs.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" width="28" height="28" alt="">DataRabbit</a>
+    <nav class="tabs" aria-label="Views"><a href="index.html#world">Overview</a><a href="index.html#compare">Compare</a><a href="index.html#curves">Yield curves</a><a href="index.html#borrowing">Borrowing</a><a href="index.html#data">Data</a></nav>
+    <div class="top-end"><button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div>
+  </div></header>
+  <main class="wrap">
+    <header class="page-head"><div><h1>Data API</h1><p>Every number on the site is a plain file you can load directly. There is no key, no sign-up and no server to call.</p></div></header>
+    <div class="prose">
+    <section><h2>Start here</h2><p>Files sit under this address and refresh once a day:</p><pre>https://auchit-sawai.github.io/DataRabbit/data/v1/</pre>
+<pre>import pandas as pd
+base = "https://auchit-sawai.github.io/DataRabbit/data/v1/"
+us = pd.read_csv(base + "series/policy/US.csv", parse_dates=["date"])</pre>
+<pre>const url = "https://auchit-sawai.github.io/DataRabbit/data/v1/latest.json";
+const { as_of, economies } = await (await fetch(url)).json();</pre>
+    <p>In Excel, use Data, then From Web, and paste the address of a CSV file.</p></section>
+    <section><h2>Files</h2><div class="scroll"><table><thead><tr><th>Address</th><th>What it holds</th></tr></thead><tbody><tr><td><code>latest.json</code></td><td>Latest rate, last move, inflation and direction for each central bank</td></tr><tr><td><code>index.json</code></td><td>Every series with its publisher, source code, dates and status, plus each publisher's terms</td></tr><tr><td><code>series/&lt;type&gt;/&lt;area&gt;.csv</code></td><td>One series. The <code>id</code> in <code>index.json</code> gives the path</td></tr><tr><td><a href="feed.xml"><code>feed.xml</code></a></td><td>The 50 latest policy rate moves as an Atom feed, at the top of the site</td></tr></tbody></table></div>
+    <p>Types are <code>policy</code>, <code>inflation</code>, <code>curve</code>, <code>gov10y</code>, <code>mortgage</code>, <code>deposit</code>, <code>business</code>, <code>overnight</code> and <code>gilt</code>. Areas are two-letter ISO country codes. <code>XM</code> is the euro area.</p></section>
+    <section><h2>Fields in latest.json</h2><div class="scroll"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>rate</code></td><td>Policy rate, percent</td></tr><tr><td><code>date</code></td><td>Last day the publisher's data covers</td></tr><tr><td><code>move</code></td><td>Last change of at least 0.05 points, with its date, old rate and new rate</td></tr><tr><td><code>change12m</code></td><td>Change over 12 months, in percentage points</td></tr><tr><td><code>stance</code></td><td><code>hiking</code>, <code>cutting</code> or <code>hold</code>. A bank is on hold after 183 days without a move</td></tr><tr><td><code>inflation</code></td><td>Consumer prices, year on year, percent. <code>inflation_month</code> gives the month</td></tr><tr><td><code>real</code></td><td>Rate minus inflation. Empty when inflation is over six months old</td></tr><tr><td><code>rank20y</code></td><td>Share of month-ends in 20 years with a rate at or below today's</td></tr><tr><td><code>spark</code></td><td>Month-end rates for the past five years</td></tr></tbody></table></div></section>
+    <section><h2>Reading policy rate files</h2><p>A policy rate holds between decisions. These files keep the first value, each change and the latest value, so carry the last value forward to get a daily series:</p><pre>daily = us.set_index("date")["value"].resample("D").ffill()</pre></section>
+    <section><h2>Embed a chart</h2><p>Build a chart in <a href="index.html#compare">Compare</a> and select Embed to get its code. The chart updates with the data.</p><iframe src="embed.html?s=policy/US,policy/XM,policy/GB&amp;r=10Y" height="360" title="Policy rates in the United States, euro area and United Kingdom" loading="lazy"></iframe>
+    <div class="scroll"><table><thead><tr><th>Setting</th><th>Values</th></tr></thead><tbody><tr><td><code>s</code></td><td>Up to six series, separated by commas, such as <code>policy/US</code> or <code>curve/US:10Y</code></td></tr><tr><td><code>r</code></td><td><code>1Y</code>, <code>5Y</code>, <code>10Y</code>, <code>25Y</code> or <code>ALL</code></td></tr><tr><td><code>m</code></td><td><code>level</code>, <code>change</code> or <code>spread</code></td></tr><tr><td><code>theme</code></td><td><code>light</code> or <code>dark</code>. Without it, the chart follows the reader's device</td></tr></tbody></table></div></section>
+    <section><h2>Terms and limits</h2><ul><li>Credit the publisher. Each one's terms and wording are in <code>index.json</code>.</li><li>BIS statistics may not add a charge for users of a commercial product.</li><li>The files are free and come with no promise of uptime. Keep a copy if your work depends on them.</li><li>Publishers can revise past values. Changes are logged in the <a href="https://github.com/Auchit-Sawai/DataRabbit/blob/main/global_rates/data/series/revisions.csv">revision file</a>.</li><li>The <code>v1</code> in the address is the version of the file layout.</li></ul></section>
+    </div>
+  </main>
+  <footer><div class="wrap"><p>Sources: BIS, ECB statistics, Bank of England, U.S. Department of the Treasury. None of them endorses this site. For information only, not investment advice.</p><p class="links"><a href="rates/index.html">All economies</a> <a href="brief/index.html">Weekly brief</a> <a href="docs.html">API</a> <a href="feed.xml">Feed</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/Auchit-Sawai/DataRabbit">Source code</a></p></div></footer>
+</body>
+</html>

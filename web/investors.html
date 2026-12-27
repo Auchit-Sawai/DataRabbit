@@ -36,16 +36,18 @@
         <div><h3>A daily picture of monetary policy</h3><p>Who is raising, who is cutting and by how much, with a map, a decision feed and a ranking of every bank.</p></div>
         <div><h3>Decades of history</h3><p>UK policy rates run back to 1946, US rates to 1954 and Treasury curves to 1990.</p></div>
         <div><h3>One chart for any mix of rates</h3><p>Policy rates, inflation, yields, mortgages and savings share a single comparison tool. Each view has its own link and CSV export.</p></div>
-        <div><h3>Data that can be checked</h3><p>Every series carries its publisher, source code and reuse terms. Changes to past values are logged.</p></div>
+        <div><h3>A page for every economy</h3><p>Each of the 59 has its own address, chart and list of changes, so search engines can find it. A <a href="brief/index.html">weekly brief</a> and a <a href="feed.xml">feed of rate moves</a> are written from the data.</p></div>
+        <div><h3>Charts that travel</h3><p>Any comparison can be embedded in another site. It keeps updating, names its sources and links back.</p></div>
+        <div><h3>Data that can be checked</h3><p>Every series carries its publisher, source code and reuse terms. Changes to past values are logged, and series that fall behind are marked late.</p></div>
         <div><h3>Low running cost</h3><p>The site is static files on free hosting, with no server or database to run.</p></div>
       </div>
     </section>
     <section class="duo" id="model">
       <div><h2>How it could earn</h2><p class="muted" style="margin-top:10px">These are plans to test with customers. None has been sold yet.</p></div>
       <div class="rows">
-        <div><h3>Alerts and workspaces</h3><p>Saved views, decision alerts and team notes for research, treasury and lending teams.</p></div>
+        <div><h3>Alerts and workspaces</h3><p>Email or chat alerts on rate decisions, saved views and team notes for research, treasury and lending teams.</p></div>
         <div><h3>A supported data feed</h3><p>Stable identifiers, revision history and an agreed level of service for teams that load rates into their own models.</p></div>
-        <div><h3>Embedded charts</h3><p>Live, sourced charts for newsrooms, lenders and advisers.</p></div>
+        <div><h3>Branded charts</h3><p>Embedded charts in a customer's own colours, for newsrooms, lenders and advisers. The free version links back here.</p></div>
       </div>
     </section>
     <section class="duo" id="unknown">
@@ -67,7 +69,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><p>Sources: BIS, ECB statistics, Bank of England, U.S. Department of the Treasury. None of them endorses DataRabbit. This page is not an offer of securities.</p><p><a href="https://github.com/Auchit-Sawai/DataRabbit">Source code</a></p></div></footer>
+  <footer><div class="wrap"><p>Sources: BIS, ECB statistics, Bank of England, U.S. Department of the Treasury. None of them endorses DataRabbit. This page is not an offer of securities.</p><p class="links"><a href="rates/index.html">All economies</a> <a href="brief/index.html">Weekly brief</a> <a href="docs.html">API</a> <a href="feed.xml">Feed</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/Auchit-Sawai/DataRabbit">Source code</a></p></div></footer>
   <script type="module">
     try {
       const { totals } = await (await fetch("data/v1/index.json")).json();

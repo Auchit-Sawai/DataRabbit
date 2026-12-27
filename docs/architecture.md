@@ -43,6 +43,7 @@ The first dashboard loaded one JSON object of about 20 fields per observation, w
 - Policy rates are stored as changes, because a rate holds between decisions. This keeps 49 daily series back to 1945 in about 600 KB.
 - `store.save` refuses a file that is more than 10% shorter than the one it replaces, and logs changed history.
 - `site.py` builds the public data files and all derived figures in Python, where they are tested. The browser only draws.
+- `pages.py` writes a static page per economy, the weekly brief, the Atom feed and the sitemap. `build.py` puts the whole site in one folder.
 - The dashboard is plain ES modules with no build step or third-party code.
 
 BIS data comes from its bulk download files. The BIS API returned HTTP 503 on 26 and 27 December 2026.

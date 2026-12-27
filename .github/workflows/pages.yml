@@ -35,9 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build the site and its data files
-        run: |
-          cp -R web public
-          python -m global_rates.series.site --out public/data
+        run: python -m global_rates.series.build --out public
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

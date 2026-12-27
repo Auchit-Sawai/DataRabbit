@@ -1,4 +1,4 @@
-import { toTime } from "./util.js";
+import { DAY, lastAtOrBefore, toTime } from "./util.js";
 
 const cache = new Map();
 
@@ -80,6 +80,39 @@ export async function getLine(id) {
   }
   const [dates, values] = (await load("app/lines.json"))[id];
   return { x: dates.map(toTime), y: values };
+}
+export const RANGES = [["1Y", "1Y"], ["5Y", "5Y"], ["10Y", "10Y"], ["25Y", "25Y"], ["ALL", "All"]];
+export const MODES = [["level", "Level"], ["change", "Change"], ["spread", "Gap to first"]];
+
+/** Read ids, range and mode from a link, ignoring anything unknown. */
+export function readChoice(params, byId, fallback, max) {
+  const pick = (options, value, other) => (options.some(([key]) => key === value) ? value : other);
+  return { ids: [...new Set((params.get("s") || fallback).split(","))].filter((id) => byId[id]).slice(0, max), range: pick(RANGES, params.get("r"), "10Y"), mode: pick(MODES, params.get("m"), "level") };
+}
+
+/** Load the chosen lines and apply the period and measure. */
+export async function prepare(ids, range, mode) {
+  const lines = await Promise.all(ids.map(getLine)), base = lines[0];
+  const to = Math.max(...lines.map((l) => l.x.at(-1)));
+  const from = range === "ALL" ? Math.min(...lines.map((l) => l.x[0])) : to - parseInt(range, 10) * 365.25 * DAY;
+  const series = ids.map((id, i) => {
+    const { step } = lines[i];
+    let { x, y } = lines[i];
+    if (mode === "spread") {
+      if (step && base.step) {
+        // Two step series can move on different days, so measure the gap on both sets of dates.
+        const all = [...new Set([...x, ...base.x])].sort((a, b) => a - b).filter((t) => t >= Math.max(x[0], base.x[0]));
+        y = all.map((t) => y[lastAtOrBefore(x, t)] - base.y[lastAtOrBefore(base.x, t)]); x = all;
+      } else {
+        const kept = x.map((t, k) => [t, y[k], lastAtOrBefore(base.x, t)]).filter(([t, , b]) => b >= 0 && t - base.x.at(-1) < 40 * DAY);
+        x = kept.map((k) => k[0]); y = kept.map(([, v, b]) => v - base.y[b]);
+      }
+    } else if (mode === "change") {
+      const origin = y[Math.max(0, lastAtOrBefore(x, from))]; y = y.map((v) => v - origin);
+    }
+    return { id, x, y, step };
+  }).filter((d, i) => d.x.length && !(mode === "spread" && i === 0 && ids.length > 1));
+  return { from, to, series };
 }
 export const economyHref = (id) => `#economy-${id}`;
 export const compareHref = (ids, range = "10Y") => `#compare?s=${ids.join(",")}&r=${range}`;

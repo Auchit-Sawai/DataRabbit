@@ -1,9 +1,8 @@
-import { GROUPS, catalogue, getLine } from "./data.js";
+import { GROUPS, MODES, RANGES, catalogue, prepare, readChoice } from "./data.js";
 import { lineChart } from "./chart.js";
 import { DAY, download, fmtDate, h, isoDay, lastAtOrBefore, num, pct, pp, rate, seg, tone } from "./util.js";
 
 const MAX = 6;
-const RANGES = [["1Y", "1Y"], ["5Y", "5Y"], ["10Y", "10Y"], ["25Y", "25Y"], ["ALL", "All"]];
 const PRESETS = [
   ["Major policy rates", ["policy/US", "policy/XM", "policy/GB", "policy/JP"], "10Y", "level"],
   ["India: rate and inflation", ["policy/IN", "inflation/IN"], "25Y", "level"],
@@ -15,9 +14,7 @@ const PRESETS = [
 
 export async function compare(root, params) {
   const list = await catalogue(), byId = Object.fromEntries(list.map((x) => [x.id, x]));
-  let ids = (params.get("s") || PRESETS[0][1].join(",")).split(",").filter((id) => byId[id]).slice(0, MAX);
-  let range = RANGES.some(([k]) => k === params.get("r")) ? params.get("r") : "10Y";
-  let mode = ["level", "change", "spread"].includes(params.get("m")) ? params.get("m") : "level";
+  let { ids, range, mode } = readChoice(params, byId, PRESETS[0][1].join(","), MAX);
   // A line keeps its colour while others come and go.
   const slots = new Map();
   const colorOf = (id) => {
@@ -33,23 +30,10 @@ export async function compare(root, params) {
     if (location.hash.startsWith("#compare")) history.replaceState(null, "", link());
     chips.replaceChildren(...ids.map((id) => h("span", { class: "chip", style: `--c:${colorOf(id)}` }, h("i"), byId[id].name, h("button", { type: "button", "aria-label": `Remove ${byId[id].name}`, onclick: () => { ids = ids.filter((x) => x !== id); draw(); } }, "×"))));
     if (!ids.length) { chart.replaceChildren(h("p", { class: "loading" }, "Add a series to start.")); stats.replaceChildren(); note.textContent = ""; current = []; return; }
-    const lines = await Promise.all(ids.map(getLine));
-    const to = Math.max(...lines.map((l) => l.x.at(-1))), years = parseInt(range, 10);
-    const from = range === "ALL" ? Math.min(...lines.map((l) => l.x[0])) : to - years * 365.25 * DAY;
-    current = ids.map((id, i) => {
-      const { step } = lines[i];
-      let { x, y } = lines[i];
-      const base = lines[0];
-      if (mode === "spread") {
-        const kept = x.map((t, k) => [t, y[k], lastAtOrBefore(base.x, t)]).filter(([t, , b]) => b >= 0 && t - base.x.at(-1) < 40 * DAY);
-        // Two step series can move on different days, so test the spread on both sets of dates.
-        if (step && base.step) { const all = [...new Set([...x, ...base.x])].sort((a, b) => a - b).filter((t) => t >= Math.max(x[0], base.x[0])); y = all.map((t) => y[lastAtOrBefore(x, t)] - base.y[lastAtOrBefore(base.x, t)]); x = all; }
-        else { x = kept.map((k) => k[0]); y = kept.map(([, v, b]) => v - base.y[b]); }
-      } else if (mode === "change") {
-        const start = Math.max(0, lastAtOrBefore(x, from)), origin = y[start]; y = y.map((v) => v - origin);
-      }
-      return { id, name: byId[id].name, color: colorOf(id), x, y, step };
-    }).filter((d, i) => d.x.length && !(mode === "spread" && i === 0 && ids.length > 1));
+    const wanted = link(), result = await prepare(ids, range, mode);
+    if (wanted !== link()) return; // a newer choice is already loading
+    const { from, to } = result;
+    current = result.series.map((d) => ({ ...d, name: byId[d.id].name, color: colorOf(d.id) }));
     chart.replaceChildren(lineChart({ series: current, from, to, height: 420, zero: mode !== "level", unit: mode === "level" ? "%" : "pts", label: `Line chart of ${current.map((c) => c.name).join(", ")}` }));
     note.textContent = { level: "Policy rates are drawn as steps because they hold between decisions.", change: "Change in percentage points since the start of the period, or since a series begins.", spread: `Gap to ${byId[ids[0]].name}, in percentage points.` }[mode];
     stats.replaceChildren(table(from, to));
@@ -71,16 +55,25 @@ export async function compare(root, params) {
     download("datarabbit-compare.csv", [["date", ...current.map((d) => `"${d.name}"`)].join(","), ...times.map((t) => [isoDay(t), ...maps.map((m) => m.get(t) ?? "")].join(","))].join("\n"));
   }
   const copy = h("button", { class: "btn", type: "button", onclick: async () => { try { await navigator.clipboard.writeText(location.href); copy.textContent = "Link copied"; } catch { copy.textContent = "Copy it from the address bar"; } setTimeout(() => { copy.textContent = "Copy link"; }, 1800); } }, "Copy link");
+  const box = h("dialog", { class: "dialog", "aria-labelledby": "embed-title" });
+  const embed = () => {
+    const src = `${new URL("embed.html", location.href).href}?s=${ids.join(",")}&r=${range}&m=${mode}`;
+    const code = h("textarea", { class: "field", id: "embed-code", readonly: true, rows: 4, "aria-label": "Embed code" }, `<iframe src="${src.replaceAll("&", "&amp;")}" width="100%" height="420" style="border:0" title="${current.map((d) => d.name).join(", ")}" loading="lazy"></iframe>`);
+    const button = h("button", { class: "btn primary", type: "button", onclick: async () => { code.select(); try { await navigator.clipboard.writeText(code.value); button.textContent = "Code copied"; } catch { button.textContent = "Press Ctrl+C to copy"; } } }, "Copy code");
+    box.replaceChildren(h("h2", { id: "embed-title" }, "Put this chart on your site"), h("p", { class: "muted" }, "The chart keeps updating as new data arrives, and it names its sources."), h("iframe", { src, title: "Preview", height: 340 }), code, h("div", { class: "controls" }, button, h("button", { class: "btn", type: "button", onclick: () => box.close() }, "Close")));
+    box.showModal();
+  };
+  box.addEventListener("close", () => box.replaceChildren());
   const settings = () => top.replaceChildren(
     picker(list, (id) => { if (!ids.includes(id) && ids.length < MAX) { ids.push(id); draw(); } }),
     seg("Period", RANGES, range, (v) => { range = v; draw(); }),
-    seg("Measure", [["level", "Level"], ["change", "Change"], ["spread", "Gap to first"]], mode, (v) => { mode = v; draw(); }));
+    seg("Measure", MODES, mode, (v) => { mode = v; draw(); }));
   settings();
   root.replaceChildren(
     h("header", { class: "page-head" }, h("div", {}, h("h1", {}, "Compare rates"), h("p", {}, `Put up to ${MAX} of ${list.length} series on one chart: policy rates, inflation, yields, mortgages and savings.`)),
-      h("div", { class: "controls" }, copy, h("button", { class: "btn", type: "button", onclick: csv }, "Download CSV"))),
+      h("div", { class: "controls" }, copy, h("button", { class: "btn", type: "button", onclick: () => ids.length && embed() }, "Embed"), h("button", { class: "btn", type: "button", onclick: csv }, "Download CSV"))),
     h("div", { class: "presets", "aria-label": "Ready-made comparisons" }, PRESETS.map(([text, s, r, m]) => h("button", { type: "button", onclick: () => { ids = s.filter((id) => byId[id]); range = r; mode = m; slots.clear(); settings(); draw(); } }, text))),
-    h("section", { class: "card" }, h("div", { style: "display:grid;gap:14px;margin-bottom:18px" }, top, chips), chart, note, stats));
+    h("section", { class: "card" }, h("div", { style: "display:grid;gap:14px;margin-bottom:18px" }, top, chips), chart, note, stats), box);
   await draw();
 }
 

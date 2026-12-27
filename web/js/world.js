@@ -1,13 +1,15 @@
 import { economyHref, load, overview } from "./data.js";
 import { spark, watch, niceTicks } from "./chart.js";
 import { ARROWS, STANCES, fmtDate, h, hideTip, num, pct, pp, rate, s, seg, showTip, tone } from "./util.js";
+import { star, watched } from "./watchlist.js";
 
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
 const word = (n) => WORDS[n] || String(n);
 
 export async function world(root) {
   const [data, shapes] = await Promise.all([overview(), load("assets/world.json")]);
-  root.replaceChildren(hero(data), tiles(data), map(data, shapes), breadth(data), table(data));
+  const majors = tiles(data);
+  root.replaceChildren(hero(data), majors.root, map(data, shapes), breadth(data), table(data, majors.draw));
 }
 
 function hero({ economies, summary, as_of }) {
@@ -16,7 +18,7 @@ function hero({ economies, summary, as_of }) {
   return h("section", { class: "hero" },
     h("div", { class: "hero-text" },
       h("h1", {}, `${lead} of ${total} central banks are `, h("em", { class: up ? "" : "d" }, up ? "raising" : "cutting"), " rates"),
-      h("p", {}, `${word(other)} ${other === 1 ? "is" : "are"} ${up ? "cutting" : "raising"} and ${word(summary.hold).toLowerCase()} ${summary.hold === 1 ? "has" : "have"} not moved in six months. Official policy rates to ${fmtDate(as_of)}.`)),
+      h("p", {}, `${word(other)} ${other === 1 ? "is" : "are"} ${up ? "cutting" : "raising"} and ${word(summary.hold).toLowerCase()} ${summary.hold === 1 ? "has" : "have"} not moved in six months. Official policy rates to ${fmtDate(as_of)}. `, h("a", { href: "brief/index.html" }, "Read the weekly brief"))),
     h("figure", { class: "card" },
       h("div", { class: "head" }, h("div", {}, h("h2", {}, "Policy rate change over 12 months"), h("p", {}, "Percentage points. Select a bar to open the economy.")),
         h("div", { class: "legend" }, ["up:Higher", "down:Lower"].map((k) => h("span", { class: "key", style: `--c:var(--${k.split(":")[0]})` }, h("i", { class: "box" }), k.split(":")[1])))),
@@ -48,11 +50,18 @@ function hop(economies) {
 }
 
 function tiles({ economies }) {
-  const pick = ["US", "XM", "GB", "JP", "IN", "CN"].map((id) => economies.find((e) => e.id === id)).filter(Boolean);
-  return h("section", { class: "tiles", "aria-label": "Major policy rates" }, pick.map((e) => h("a", { class: "tile", href: economyHref(e.id) },
+  const root = h("section", { class: "tiles" });
+  const draw = () => {
+    const mine = watched().filter((id) => economies.some((e) => e.id === id));
+    const pick = (mine.length ? mine : ["US", "XM", "GB", "JP", "IN", "CN"]).map((id) => economies.find((e) => e.id === id)).filter(Boolean);
+    root.setAttribute("aria-label", mine.length ? "Policy rates you watch" : "Major policy rates");
+    root.replaceChildren(...pick.map((e) => h("a", { class: "tile", href: economyHref(e.id) },
     h("span", {}, e.name), h("b", {}, rate(e.rate)),
     h("span", {}, e.move ? `${ARROWS[e.move.to > e.move.from ? "hiking" : "cutting"]} ${num(Math.abs(e.move.to - e.move.from))} on ${fmtDate(e.move.date)}` : "No change on record"),
     spark(e.spark, e.stance))));
+  };
+  draw();
+  return { root, draw };
 }
 
 const LENSES = {
@@ -124,30 +133,30 @@ const COLUMNS = [
   ["rank", "20-year rank", (e) => e.rank20y], ["moved", "Last move", (e) => e.move?.date], ["asof", "Data to", (e) => e.date],
 ];
 
-function table({ economies }) {
-  let key = "rate", descending = true, query = "";
+function table({ economies }, onwatch) {
+  let key = "rate", descending = true, query = "", only = false;
   const body = h("tbody"), head = h("tr");
   const draw = () => {
     const get = COLUMNS.find((c) => c[0] === key)[2];
-    const rows = economies.filter((e) => `${e.name} ${e.currency} ${e.bank}`.toLowerCase().includes(query)).sort((a, b) => {
+    const mine = watched(), rows = economies.filter((e) => (!only || mine.includes(e.id)) && `${e.name} ${e.currency} ${e.bank}`.toLowerCase().includes(query)).sort((a, b) => {
       const x = get(a), y = get(b);
       if (x == null || y == null) return (x == null) - (y == null);
       return (x < y ? -1 : x > y ? 1 : 0) * (descending ? -1 : 1);
     });
     head.replaceChildren(...COLUMNS.map(([id, text]) => h("th", { class: id === "stance" && "l", "aria-sort": id === key && (descending ? "descending" : "ascending") },
       h("button", { type: "button", onclick: () => { descending = id === key ? !descending : id !== "name"; key = id; draw(); } }, text, id === key ? (descending ? " ↓" : " ↑") : ""))), h("th", {}, "Five years"));
-    body.replaceChildren(...rows.map((e) => h("tr", { class: "go", onclick: (event) => { if (!event.target.closest("a")) location.hash = `economy-${e.id}`; } },
-      h("td", {}, h("a", { href: economyHref(e.id) }, e.name), " ", h("span", { class: "fine" }, e.currency)),
+    body.replaceChildren(...rows.map((e) => h("tr", { class: "go", onclick: (event) => { if (!event.target.closest("a, button")) location.hash = `economy-${e.id}`; } },
+      h("td", {}, star(e.id, e.name, { onchange: () => { onwatch(); if (only) draw(); } }), h("a", { href: economyHref(e.id) }, e.name), " ", h("span", { class: "fine" }, e.currency)),
       h("td", { class: "l" }, h("span", { class: "pill" }, h("span", { class: `arrow ${e.stance}`, "aria-hidden": "true" }, ARROWS[e.stance]), STANCES[e.stance])),
       h("td", {}, h("b", {}, rate(e.rate))), h("td", { class: tone(e.change12m) }, pp(e.change12m)),
       h("td", { title: e.inflation_month && fmtDate(e.inflation_month) }, pct(e.inflation)), h("td", {}, pct(e.real)),
       h("td", {}, `${e.rank20y}%`), h("td", {}, e.move ? fmtDate(e.move.date) : "n/a"), h("td", { class: "muted" }, fmtDate(e.date)), h("td", {}, spark(e.spark, e.stance)))));
-    if (!rows.length) body.append(h("tr", {}, h("td", { colspan: 10 }, "No economy matches that search.")));
+    if (!rows.length) body.append(h("tr", {}, h("td", { colspan: 10 }, only && !mine.length ? "You are not watching any economy yet. Turn this filter off and select a star to add one." : "No economy matches that search.")));
   };
   draw();
   return h("section", { class: "card" }, h("div", { class: "head" },
-    h("div", {}, h("h2", {}, "Every central bank"), h("p", {}, "20-year rank is the share of month-ends when the rate was at or below today's.")),
-    h("div", { class: "controls" }, h("input", { class: "field", id: "economy-search", type: "search", placeholder: "Find an economy", "aria-label": "Find an economy", oninput: (e) => { query = e.target.value.trim().toLowerCase(); draw(); } }),
+    h("div", {}, h("h2", {}, "Every central bank"), h("p", {}, "Star an economy to pin it to the top of this page. 20-year rank is the share of month-ends when the rate was at or below today's.")),
+    h("div", { class: "controls" }, h("button", { class: "btn", type: "button", "aria-pressed": "false", onclick: (e) => { only = !only; e.currentTarget.setAttribute("aria-pressed", String(only)); draw(); } }, "★ Watching"), h("input", { class: "field", id: "economy-search", type: "search", placeholder: "Find an economy", "aria-label": "Find an economy", oninput: (e) => { query = e.target.value.trim().toLowerCase(); draw(); } }),
       h("a", { class: "btn", href: "data/v1/latest.json" }, "Open as JSON"))),
     h("div", { class: "scroll" }, h("table", {}, h("thead", {}, head), body)));
 }

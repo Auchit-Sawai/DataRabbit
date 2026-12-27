@@ -1,6 +1,7 @@
 import { GROUPS, compareHref, economyHref, getLine, load, overview } from "./data.js";
 import { lineChart } from "./chart.js";
 import { ARROWS, DAY, STANCES, fmtDate, h, num, pct, pp, rate, seg, tone } from "./util.js";
+import { star } from "./watchlist.js";
 
 /** Consecutive moves in one direction form a cycle. */
 export function cycles(dates, values) {
@@ -32,10 +33,10 @@ export async function economy(root, params, id) {
   const choices = [...economies.map((x) => x.id), ...euro].sort((a, b) => names[a].localeCompare(names[b]));
   root.replaceChildren(
     h("header", { class: "page-head" }, h("div", {}, h("h1", {}, names[id]), h("p", {}, member ? "Uses the euro. The European Central Bank sets the policy rate." : `${e.bank}, ${e.currency}.`)),
-      h("label", { class: "controls" }, h("span", { class: "small muted" }, "Economy"), h("select", { class: "field", id: "economy-select", onchange: (ev) => { location.hash = economyHref(ev.target.value).slice(1); } }, choices.map((c) => h("option", { value: c, selected: c === id }, names[c]))))),
+      h("div", { class: "controls" }, star(key, names[key], { text: true }), h("a", { class: "btn", href: `rates/${data.slugs[id]}/index.html` }, "Summary page"), h("label", { class: "controls" }, h("span", { class: "small muted" }, "Economy"), h("select", { class: "field", id: "economy-select", onchange: (ev) => { location.hash = economyHref(ev.target.value).slice(1); } }, choices.map((c) => h("option", { value: c, selected: c === id }, names[c])))))),
     h("section", { class: "card eco" }, h("div", {}, h("div", { class: "big" }, rate(e.rate)), h("p", { class: "pill", style: "margin-top:10px" }, h("span", { class: `arrow ${e.stance}`, "aria-hidden": "true" }, ARROWS[e.stance]), `${STANCES[e.stance]}${e.move ? `. Last moved ${pp(e.move.to - e.move.from)} on ${fmtDate(e.move.date)}` : ""}`)),
       h("dl", { class: "facts" }, [["12-month change", `${pp(e.change12m)} pts`], ["Inflation", cpi == null ? "n/a" : `${pct(cpi)} (${fmtDate(new Date(cpiLine.x.at(-1)).toISOString().slice(0, 7))})`],
-        [member ? "ECB rate after local inflation" : "After inflation", cpi == null || (!member && e.real == null) ? "n/a" : pct(e.rate - cpi)], ["20-year rank", `At or above ${e.rank20y}% of month-ends`]].map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v))))),
+        [member ? "ECB rate after local inflation" : "After inflation", cpi == null || (!member && e.real == null) ? "n/a" : pct(e.rate - cpi)], ["20-year rank", `At or above ${e.rank20y}% of month-ends`], ["Policy rate data runs to", fmtDate(e.date)]].map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v))))),
     h("section", { class: "card" }, h("div", { class: "head" }, h("div", {}, h("h2", {}, "Policy rate and inflation"), h("div", { class: "legend", style: "margin-top:8px" }, h("span", { class: "key", style: "--c:var(--s1)" }, h("i"), "Policy rate"), cpiLine && h("span", { class: "key", style: "--c:var(--s2)" }, h("i"), "Inflation, year on year"))),
       seg("Period", [["5", "5Y"], ["20", "20Y"], ...(dates[0] < `${new Date().getUTCFullYear() - 40}` ? [["40", "40Y"]] : []), ["all", `Since ${dates[0].slice(0, 4)}`]], years, (v) => { years = v; draw(); })), chart, note && h("p", { class: "fine", style: "margin-top:10px" }, note)),
     h("div", { class: "halves" },

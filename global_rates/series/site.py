@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
+import unicodedata
 from bisect import bisect_right
 from datetime import date, timedelta
 from pathlib import Path
@@ -24,6 +26,11 @@ ACTIVE_DAYS = 120       # a policy rate with no newer observation is treated as 
 STANCE_DAYS = 183       # a bank with no move for this long is "on hold"
 CPI_MAX_AGE_MONTHS = 6  # older inflation is not used for a real rate
 BREADTH_START = "2000-01"
+
+
+def slug(name: str) -> str:
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
 
 
 class Steps:
@@ -126,6 +133,23 @@ def breadth(active: dict[str, Steps], as_of: str) -> list[dict]:
     return out
 
 
+def add_states(series: list[dict]) -> list[dict]:
+    """Label each series current, late or ended against the newest one from the same source and frequency."""
+    newest: dict[tuple, str] = {}
+    for meta in series:
+        key = (meta["source"], meta["category"], meta["frequency"])
+        newest[key] = max(newest.get(key, ""), meta["last"])
+    out = []
+    for meta in series:
+        latest, last = newest[meta["source"], meta["category"], meta["frequency"]], meta["last"]
+        if meta["frequency"] == "daily":
+            state = "current" if last >= shift_days(latest, -45) else "ended" if last < year_before(latest) else "late"
+        else:
+            state = "current" if last >= add_months(latest, -2) else "ended" if last < add_months(latest, -12) else "late"
+        out.append({**meta, "state": state})
+    return out
+
+
 def build(root: Path = SERIES_ROOT) -> dict[str, object]:
     """Return every generated file as {relative path: JSON-ready object}."""
     index = load_index(root)
@@ -168,10 +192,10 @@ def build(root: Path = SERIES_ROOT) -> dict[str, object]:
     numeric = {AREAS[a][1]: a for a in AREAS if AREAS[a][1]}
     return {
         "v1/latest.json": {"as_of": as_of, "attribution": "Source: BIS. Compiled by DataRabbit.", "economies": economies},
-        "v1/index.json": {"checked": index["checked"], "sources": SOURCES, "totals": totals, "series": index["series"]},
+        "v1/index.json": {"checked": index["checked"], "sources": SOURCES, "totals": totals, "series": add_states(index["series"])},
         "app/overview.json": {"as_of": as_of, "checked": index["checked"], "totals": totals, "summary": summary,
                               "economies": economies, "feed": feed, "breadth": breadth(active, as_of),
-                              "names": names, "numeric": numeric, "euro": EURO_MEMBERS},
+                              "names": names, "slugs": {a: slug(n) for a, n in names.items()}, "numeric": numeric, "euro": EURO_MEMBERS},
         "app/policy.json": {area: [s.dates, s.values] for area, s in policy.items()},
         "app/inflation.json": inflation,
         "app/curves.json": curves,

@@ -4,18 +4,22 @@
 
 **The world's interest rates in one place, from official sources.**
 
-[Open the dashboard](https://auchit-sawai.github.io/DataRabbit/) · [For investors](https://auchit-sawai.github.io/DataRabbit/investors.html) · [Sources and terms](docs/source-research.md)
+[Open the dashboard](https://auchit-sawai.github.io/DataRabbit/) · [Weekly brief](https://auchit-sawai.github.io/DataRabbit/brief/) · [API](https://auchit-sawai.github.io/DataRabbit/docs.html) · [For investors](https://auchit-sawai.github.io/DataRabbit/investors.html) · [Sources and terms](docs/source-research.md)
 
 ## What you can do
 
 | View | What it answers |
 | --- | --- |
 | **Overview** | Who is raising or cutting, by how much, and how the rate compares with inflation |
-| **Compare** | How any six rates moved together, as levels, changes or gaps, with a shareable link and CSV export |
+| **Compare** | How any six rates moved together, as levels, changes or gaps, with a shareable link, an embed code and CSV export |
 | **Yield curves** | What the US and euro area curves looked like on any day, and when they inverted |
 | **Borrowing** | What households, companies and governments across Europe pay, and what savers earn |
 | **Economy pages** | One country's policy rate, inflation and past rate cycles |
-| **Data** | Every series, its source code, its reuse terms and a download |
+| **Rates by country** | A readable page for each of 59 economies, no JavaScript needed |
+| **Weekly brief** | The week's rate moves, real rates and long yields, written from the data |
+| **Data** | Every series, its source code, its status, its reuse terms and a download |
+
+Star an economy to pin it to the overview. Follow rate moves in any feed reader with [`feed.xml`](https://auchit-sawai.github.io/DataRabbit/feed.xml).
 
 ## Coverage
 
@@ -54,9 +58,10 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[test]"
 python -m global_rates.series.collect                 # refresh from the publishers
-python -m global_rates.series.site --out web/data     # build the dashboard data
-python -m http.server 8000 --directory web            # open http://localhost:8000
+python -m global_rates.series.build --out public      # build the whole site
+python -m http.server 8000 --directory public         # open http://localhost:8000
 python -m pytest -q
+node --test tests/js/*.test.js
 ```
 
 ## How it works
@@ -66,7 +71,7 @@ BIS · ECB · Bank of England · US Treasury
         ↓  series/fetch.py     parse, keep values as published
         ↓  series/store.py     validate, refuse truncated files, log revisions
 global_rates/data/series/*.csv + index.json
-        ↓  series/site.py      build the data files, standard library only
+        ↓  series/build.py     data files, country pages, brief and feed, standard library only
 GitHub Pages                   plain HTML, CSS and JavaScript, no framework
 ```
 

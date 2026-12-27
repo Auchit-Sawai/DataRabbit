@@ -18,14 +18,14 @@ py -m venv .venv
 python -m pip install -e ".[test]"
 python -m global_rates.scripts.collect_all --validate-only
 py -m pytest -q
-node --check web/js/main.js
+node --test tests/js/*.test.js
 ```
 
 Live collection is unnecessary for parser or dashboard changes. Use mocked responses and existing committed records where possible. Never put credentials in command arguments or tracked files.
 
 ## Dashboard changes
 
-The site is static and reads files built by `python -m global_rates.series.site --out web/data`. Put calculations in `global_rates/series/site.py` with a test, and keep `web/js` for drawing. Orange means higher and blue means lower everywhere.
+The site is static and is built by `python -m global_rates.series.build --out public`. Put calculations in `global_rates/series/site.py` with a test, and page templates in `global_rates/series/pages.py`, and keep `web/js` for drawing. Orange means higher and blue means lower everywhere.
 
 ## Licensing
 
