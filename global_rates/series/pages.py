@@ -80,7 +80,7 @@ def layout(depth: int, title: str, description: str, path: str, body: str, head:
 
 def step_chart(steps: Steps, start: str, end: str, label: str) -> str:
     """A 20-year step line drawn as SVG, so the page needs no script."""
-    width, height, left, right, top, bottom = 1000, 300, 48, 12, 12, 28
+    width, height, left, right, top, bottom = 1000, 300, 12, 56, 12, 28
     first, last = date.fromisoformat(start).toordinal(), date.fromisoformat(end).toordinal()
     rows = [(first, steps.at(start))] + [(date.fromisoformat(d).toordinal(), v) for d, v in zip(steps.dates, steps.values) if start < d <= end]
     low, high = min(0.0, *(v for _, v in rows)), max(v for _, v in rows)
@@ -100,7 +100,7 @@ def step_chart(steps: Steps, start: str, end: str, label: str) -> str:
     while tick <= top_value + 1e-9:
         text = f"{tick:g}%".replace("-", "−")
         parts.append(f'<line class="{"grid" if tick else "zero"}" x1="{left}" x2="{width - right}" y1="{y(tick):.1f}" y2="{y(tick):.1f}"/>'
-                     f'<text x="{left - 8}" y="{y(tick) + 4:.1f}" text-anchor="end">{text}</text>')
+                     f'<text x="{width - right + 8}" y="{y(tick) + 4:.1f}">{text}</text>')
         tick += size
     years = range(int(start[:4]) + 1, int(end[:4]) + 1)
     for year in years:
