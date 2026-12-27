@@ -18,14 +18,14 @@ py -m venv .venv
 python -m pip install -e ".[test]"
 python -m global_rates.scripts.collect_all --validate-only
 py -m pytest -q
-node --check web/app.js
+node --check web/js/main.js
 ```
 
 Live collection is unnecessary for parser or dashboard changes. Use mocked responses and existing committed records where possible. Never put credentials in command arguments or tracked files.
 
 ## Dashboard changes
 
-The site is static and reads `global_rates/data/coverage/catalog.json`, `coverage.json` and the committed processed JSON files. Update the catalog and coverage report through the shared generator rather than editing counts by hand. Keep per-series statistics scoped to one exact series, keep source links visible and label derived calculations as DataRabbit analysis.
+The site is static and reads files built by `python -m global_rates.series.site --out web/data`. Put calculations in `global_rates/series/site.py` with a test, and keep `web/js` for drawing. Orange means higher and blue means lower everywhere.
 
 ## Licensing
 

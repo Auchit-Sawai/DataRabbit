@@ -35,13 +35,14 @@ The source matrix and official endpoints are in [source research](source-researc
 9. Add the scheduled workflow after real endpoint checks.
 10. Generate coverage reports, finish tests and update this assessment with evidence.
 
-## Current product evidence ? 2026-12-26
+## Series layer, added 27 December 2026
 
-- The public dashboard reads a generated catalog and source registry from static JSON and displays only committed observations.
-- The public snapshot contains 7,739 observations across the Euro area and United Kingdom: three ECB daily policy rates and one Bank of England monthly Bank Rate series.
-- The dashboard supports source, country/area, category, exact-series and date-window filters; charting; per-series summary metrics; source links; and CSV export.
-- Rights status is visible beside source coverage. Sources with unresolved redistribution terms remain gated from published records.
-- Scheduled collection is still gated. The manual update workflow remains the current operating path.
+The first dashboard loaded one JSON object of about 20 fields per observation, which came to 11 MB for four series. The `global_rates/series` package replaces it as the dashboard's source:
 
-The source matrix, live-check record and rights basis are documented in [source research](source-research.md). Commercial use cases and pricing remain hypotheses; no customer or revenue evidence has been published.
+- One CSV per series holds the values as published. Metadata sits once in `index.json`.
+- Policy rates are stored as changes, because a rate holds between decisions. This keeps 49 daily series back to 1945 in about 600 KB.
+- `store.save` refuses a file that is more than 10% shorter than the one it replaces, and logs changed history.
+- `site.py` builds the public data files and all derived figures in Python, where they are tested. The browser only draws.
+- The dashboard is plain ES modules with no build step or third-party code.
 
+BIS data comes from its bulk download files. The BIS API returned HTTP 503 on 26 and 27 December 2026.

@@ -1,14 +1,16 @@
-name: Publish Global Rates dashboard
+name: Publish dashboard
 
 on:
   push:
     branches: [main]
     paths:
       - "web/**"
-      - "global_rates/data/**"
+      - "global_rates/data/series/**"
+      - "global_rates/series/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
   workflow_run:
+    # A failed source still leaves fresh data from the others, so publish either way.
     workflows: ["Global rates data update"]
     types: [completed]
     branches: [main]
@@ -24,22 +26,19 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Prepare static dashboard and data
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site and its data files
         run: |
-          mkdir -p public/data
-          cp -R web/. public/
-          cp global_rates/data/coverage/coverage.json public/data/
-          cp global_rates/data/coverage/catalog.json public/data/
-          if [ -d global_rates/data/processed ]; then
-            cp -R global_rates/data/processed public/data/processed
-          fi
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+          cp -R web public
+          python -m global_rates.series.site --out public/data
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
@@ -50,6 +49,5 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

@@ -17,7 +17,7 @@ sources:
     collection_method: SDMX REST
     adapter: bis
     last_successful_collection: null
-    source_status: implemented_live_check_http_503
+    source_status: api_http_503_bulk_files_live_in_series_layer
   worldbank:
     name: World Bank Indicators API, World Development Indicators
     institution: World Bank; selected rate indicators cite IMF IFS as data source

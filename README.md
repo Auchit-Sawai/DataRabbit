@@ -1,114 +1,83 @@
-# DataRabbit · Global Rates
+<p align="center"><a href="https://auchit-sawai.github.io/DataRabbit/"><img src="web/assets/preview.png" alt="DataRabbit overview: policy rate changes by central bank" width="860"></a></p>
 
-**A source-aware toolkit for official interest-rate time series.**
+# DataRabbit
 
-DataRabbit collects, validates and publishes rate observations with their source identifiers and reuse conditions attached. The project includes a Python collection package, a static analysis dashboard, and GitHub Actions for data checks and site deployment. It does not require a hosted database or server.
+**The world's interest rates in one place, from official sources.**
 
-> **Coverage is evidence-led.** A source is listed as planned until a collector has returned real observations and its redistribution terms have been reviewed. Empty results are reported as empty; they are never filled with estimates.
+[Open the dashboard](https://auchit-sawai.github.io/DataRabbit/) · [For investors](https://auchit-sawai.github.io/DataRabbit/investors.html) · [Sources and terms](docs/source-research.md)
 
-## What is here
+## What you can do
 
-| Area | Current state |
+| View | What it answers |
 | --- | --- |
-| Shared observation schema, validation and revision-aware storage | Implemented |
-| BIS central bank policy rates | Implemented; three live requests returned HTTP 503 |
-| World Bank interest-rate indicators | Live fetch verified; sample observations remain gated pending indicator-level redistribution review |
-| ECB and central-bank adapters | Partial live checks returned sample rows; source-specific collection and storage limits are documented below |
-| FRED | Adapter implemented; API key and per-series redistribution review required |
-| Historical observations | 7,656 ECB policy-rate observations, 2020-01-01 through 2026-12-26; details are shown in the dashboard |
-| Dashboard | Static country, source, category and series filters; rate chart, summary metrics and CSV export |
-| Daily GitHub Actions workflow | Added; scheduled runs are gated off until source checks pass |
+| **Overview** | Who is raising or cutting, by how much, and how the rate compares with inflation |
+| **Compare** | How any six rates moved together, as levels, changes or gaps, with a shareable link and CSV export |
+| **Yield curves** | What the US and euro area curves looked like on any day, and when they inverted |
+| **Borrowing** | What households, companies and governments across Europe pay, and what savers earn |
+| **Economy pages** | One country's policy rate, inflation and past rate cycles |
+| **Data** | Every series, its source code, its reuse terms and a download |
 
-This status table is intentionally conservative. Source availability is not the same as confirmed country coverage.
+## Coverage
 
-## Investor overview
+As of 27 December 2026: 900,510 published observations in 214 series, covering 63 economies.
 
-DataRabbit is an early product prototype exploring a source-aware data and analysis layer for global interest rates. Current public evidence is a live static dashboard with 7,739 attributed observations across the Euro area and United Kingdom, plus the collector and rights-gating code in this repository. The planned commercial paths are research workspaces, API access and governed enterprise feeds; these remain hypotheses until validated with design partners.
+| Data | Source | History |
+| --- | --- | --- |
+| Policy rates, 38 current and 11 historical | BIS | Up to 1945, daily |
+| Consumer price inflation, 63 economies | BIS | Up to 1914, monthly |
+| US Treasury par yield curve | U.S. Treasury | 1990, daily |
+| Euro area AAA yield curve | ECB | 2004, daily |
+| Mortgage, savings and business loan rates by country | ECB | 2000, monthly |
+| 10-year government yields by country | ECB | Monthly |
+| €STR, SONIA and UK gilt yields | ECB, Bank of England | Daily |
 
-The [investor brief](https://auchit-sawai.github.io/DataRabbit/investors.html) lays out the angel funding thesis and what an initial round could accelerate. It does not make claims about customers, revenue, market size or forecasts.
+## Use the data
 
-## Architecture
+The files are static, need no key and allow direct loading:
 
-```text
-official endpoints
-      ↓
-isolated source collectors ── source registry + licence gate
-      ↓
-normalised observations ──── validation + provenance
-      ↓
-revision-aware CSV / JSON ── coverage report + checksums
-      ↓
-GitHub repository (source, metadata, and only permitted datasets)
+```python
+import pandas as pd
+base = "https://auchit-sawai.github.io/DataRabbit/data/v1/"
+us = pd.read_csv(base + "series/policy/US.csv", parse_dates=["date"])
 ```
 
-The collection engine is the single entry point. Each collector can fail independently. Storage is deterministic and leaves unchanged observations untouched.
+- `latest.json`: the latest rate, inflation and direction for each central bank
+- `index.json`: every series, with its source code, dates and terms
+- `series/<type>/<area>.csv`: one series
 
-## Data categories
+Policy rate files keep the first value, each change and the latest value. The rate holds between rows.
 
-The schema supports central-bank policy rates, overnight and benchmark rates, deposit and savings rates, fixed-term deposits, commercial lending, mortgages, government yields and money-market rates. An empty category means no confirmed data has been collected for it.
-
-## Quick start
-
-The [Global Rates dashboard](https://auchit-sawai.github.io/DataRabbit/) reads the coverage catalog and permitted observations published with this repository. The [investor overview](https://auchit-sawai.github.io/DataRabbit/investors.html) summarizes the current prototype and angel funding thesis.
+## Run it locally
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[test]"
-python -m global_rates.scripts.collect_all --source bis --dry-run
-python -m global_rates.scripts.collect_all --validate-only
+python -m global_rates.series.collect                 # refresh from the publishers
+python -m global_rates.series.site --out web/data     # build the dashboard data
+python -m http.server 8000 --directory web            # open http://localhost:8000
+python -m pytest -q
 ```
 
-For FRED, add `FRED_API_KEY` to the repository's GitHub Actions secrets or your local environment. Never place it in a file or command line. FRED series are not written to repository data unless that series' terms permit redistribution.
-
-## Repository layout
+## How it works
 
 ```text
-global_rates/
-  config/sources.yaml       source endpoints, terms, status, and collection method
-  data/raw/                 source payloads only where source terms permit
-  data/processed/           normalised, attributed CSV and JSON observations
-  data/metadata/            revisions, checksums, and collection summaries
-  data/coverage/            generated machine and human coverage reports
-  collectors/               one adapter per source family
-  scripts/collect_all.py    collection entry point
-docs/                       architecture, source research, and implementation record
+BIS · ECB · Bank of England · US Treasury
+        ↓  series/fetch.py     parse, keep values as published
+        ↓  series/store.py     validate, refuse truncated files, log revisions
+global_rates/data/series/*.csv + index.json
+        ↓  series/site.py      build the data files, standard library only
+GitHub Pages                   plain HTML, CSS and JavaScript, no framework
 ```
 
-## Files and API usage
+A daily GitHub Action refreshes the series, runs the tests and republishes the site. If one publisher is down, the others still update and the run is marked as failed.
 
-Processed outputs use UTF-8 CSV and JSON. Files are partitioned by source, category, country and year, for example:
+The earlier per-observation collectors in `global_rates/collectors` remain for sources whose reuse terms are still under review. See the [module guide](global_rates/README.md).
 
-```text
-global_rates/data/processed/bis/central_bank_policy/USA/2026.csv
-global_rates/data/processed/worldbank/deposit/IND/2025.json
-global_rates/data/coverage/coverage.json
-global_rates/data/coverage/coverage.md
-```
+## Limits
 
-Those paths are examples of the layout; they do not claim that observations currently exist there. Consumers should read the source and licence fields from every record and follow the linked source terms.
-
-## Collection and updates
-
-The command supports all sources or one source, category selection, date bounds, backfill, validation-only and dry-run modes. A daily GitHub Actions workflow will only be enabled after endpoint and data-licence checks are complete. It will not assume every publisher releases data daily. The FRED secret is read from the process environment and is never written to artifacts.
-
-## Add a source
-
-1. Add its official endpoint, formats, authentication and terms to `global_rates/config/sources.yaml`.
-2. Review each dataset's redistribution rights, including any upstream third-party data.
-3. Implement an isolated collector that preserves source IDs, dates, missing values and original values.
-4. Add mocked parser and failure-recovery tests.
-5. Run a real, low-volume connectivity check and confirm source coverage before changing the status to active.
-
-## Licensing and limitations
-
-The repository's source code does not grant rights over collected datasets. Each source and, where required, each series has its own terms. The BIS permits reproduction of its statistics with attribution but separately constrains use of its API. World Bank reuse is generally CC BY 4.0 unless the data or indicator metadata says otherwise. ECB public statistics may be reused with attribution and without modifying the statistics; third-party material is excluded. Bank of England Database data is available under the UK Open Government Licence v3.0, with selected exchange-rate and third-party series excluded. FRED requires an API key and puts responsibility for third-party series rights on the user. RBI's DBIE offers downloads, but the material reviewed so far does not establish blanket redistribution permission.
-
-No dataset is committed until its applicable terms have been recorded and checked. No software licence is declared for this source repository: public visibility does not grant code reuse rights. Please see [the source review](docs/source-research.md) and [the architecture assessment](docs/architecture.md).
-
-DataRabbit is an independent project. It is not endorsed by the BIS, World Bank, ECB, Federal Reserve Bank of St. Louis, RBI or any other source institution.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, source rights gates and contribution guidance. The current commercialization checkpoints are in [commercial readiness](docs/commercial-readiness.md).
-
+- BIS terms allow free use with attribution, but its statistics may not add a charge in a commercial product.
+- Sources publish on their own schedules. Each table shows the date its data runs to.
+- The euro area policy rate follows the main refinancing rate until 17 September 2024 and the deposit facility rate after.
+- The repository has no software licence yet, so the code may not be reused without permission.
+- This is information, not investment advice. No publisher endorses this project.

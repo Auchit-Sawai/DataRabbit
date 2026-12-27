@@ -1,14 +1,12 @@
 # Commercial readiness notes
 
-Snapshot date: 2026-12-26
+Snapshot date: 2026-12-27
 
 ## Demonstrated today
 
-- Static public dashboard and source register deployed with GitHub Pages.
-- 7,739 committed observations from the ECB and Bank of England.
-- Three ECB daily policy-rate series and one UK monthly end-month Bank Rate series.
-- Shared schema, independent collectors, revision-aware storage, coverage reports and source checksums.
-- Rights gates keep unresolved source data out of the public dataset.
+- A public dashboard with six views, built from 900,510 published observations in 214 series.
+- Four official publishers, with reuse terms recorded for each.
+- Open data files, a revision log, automated tests and a daily refresh workflow.
 
 ## Product hypotheses to validate
 
@@ -25,6 +23,7 @@ No customer, paid usage, revenue, pricing, market-size or forecast data has been
 - Approve a funding amount, instrument, use-of-funds budget and public investor contact route.
 - Add founder and team biographies only after the people and claims are confirmed.
 - Validate the customer segment, pricing and product workflow through design-partner conversations.
+- Design paid features around the BIS condition that its statistics may not add a charge for users.
 - Complete source-by-source commercial rights review before expanding public data coverage.
 - Define operational freshness targets, monitoring, support and data correction procedures before selling an SLA.
 

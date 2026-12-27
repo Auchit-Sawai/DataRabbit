@@ -1,0 +1,4311 @@
+{
+ "schema_version": 1,
+ "checked": {
+  "bis": "2026-12-27T11:47:07+00:00",
+  "ecb": "2026-12-27T11:47:07+00:00",
+  "boe": "2026-12-27T11:47:07+00:00",
+  "ust": "2026-12-27T11:47:07+00:00"
+ },
+ "series": [
+  {
+   "id": "business/AT",
+   "name": "Austria business loan rate",
+   "category": "business",
+   "area": "AT",
+   "source": "ecb",
+   "source_series": "MIR.M.AT.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/BE",
+   "name": "Belgium business loan rate",
+   "category": "business",
+   "area": "BE",
+   "source": "ecb",
+   "source_series": "MIR.M.BE.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/BG",
+   "name": "Bulgaria business loan rate",
+   "category": "business",
+   "area": "BG",
+   "source": "ecb",
+   "source_series": "MIR.M.BG.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 238,
+   "rows": 238,
+   "first": "2007-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/CY",
+   "name": "Cyprus business loan rate",
+   "category": "business",
+   "area": "CY",
+   "source": "ecb",
+   "source_series": "MIR.M.CY.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 287,
+   "rows": 287,
+   "first": "2001-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/DE",
+   "name": "Germany business loan rate",
+   "category": "business",
+   "area": "DE",
+   "source": "ecb",
+   "source_series": "MIR.M.DE.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/EE",
+   "name": "Estonia business loan rate",
+   "category": "business",
+   "area": "EE",
+   "source": "ecb",
+   "source_series": "MIR.M.EE.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 261,
+   "rows": 261,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/ES",
+   "name": "Spain business loan rate",
+   "category": "business",
+   "area": "ES",
+   "source": "ecb",
+   "source_series": "MIR.M.ES.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/FI",
+   "name": "Finland business loan rate",
+   "category": "business",
+   "area": "FI",
+   "source": "ecb",
+   "source_series": "MIR.M.FI.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 280,
+   "rows": 280,
+   "first": "2000-01",
+   "last": "2026-06",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/FR",
+   "name": "France business loan rate",
+   "category": "business",
+   "area": "FR",
+   "source": "ecb",
+   "source_series": "MIR.M.FR.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/GR",
+   "name": "Greece business loan rate",
+   "category": "business",
+   "area": "GR",
+   "source": "ecb",
+   "source_series": "MIR.M.GR.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 109,
+   "rows": 109,
+   "first": "2000-01",
+   "last": "2026-07",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/HR",
+   "name": "Croatia business loan rate",
+   "category": "business",
+   "area": "HR",
+   "source": "ecb",
+   "source_series": "MIR.M.HR.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 179,
+   "rows": 179,
+   "first": "2011-12",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/IE",
+   "name": "Ireland business loan rate",
+   "category": "business",
+   "area": "IE",
+   "source": "ecb",
+   "source_series": "MIR.M.IE.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/IT",
+   "name": "Italy business loan rate",
+   "category": "business",
+   "area": "IT",
+   "source": "ecb",
+   "source_series": "MIR.M.IT.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/LT",
+   "name": "Lithuania business loan rate",
+   "category": "business",
+   "area": "LT",
+   "source": "ecb",
+   "source_series": "MIR.M.LT.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 265,
+   "rows": 265,
+   "first": "2004-10",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/LU",
+   "name": "Luxembourg business loan rate",
+   "category": "business",
+   "area": "LU",
+   "source": "ecb",
+   "source_series": "MIR.M.LU.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 155,
+   "rows": 155,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/LV",
+   "name": "Latvia business loan rate",
+   "category": "business",
+   "area": "LV",
+   "source": "ecb",
+   "source_series": "MIR.M.LV.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 93,
+   "rows": 93,
+   "first": "2004-07",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/MT",
+   "name": "Malta business loan rate",
+   "category": "business",
+   "area": "MT",
+   "source": "ecb",
+   "source_series": "MIR.M.MT.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 113,
+   "rows": 113,
+   "first": "2007-10",
+   "last": "2026-08",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/NL",
+   "name": "Netherlands business loan rate",
+   "category": "business",
+   "area": "NL",
+   "source": "ecb",
+   "source_series": "MIR.M.NL.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/PT",
+   "name": "Portugal business loan rate",
+   "category": "business",
+   "area": "PT",
+   "source": "ecb",
+   "source_series": "MIR.M.PT.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/SI",
+   "name": "Slovenia business loan rate",
+   "category": "business",
+   "area": "SI",
+   "source": "ecb",
+   "source_series": "MIR.M.SI.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 278,
+   "rows": 278,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/SK",
+   "name": "Slovakia business loan rate",
+   "category": "business",
+   "area": "SK",
+   "source": "ecb",
+   "source_series": "MIR.M.SK.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 226,
+   "rows": 226,
+   "first": "2008-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "business/XM",
+   "name": "Euro area business loan rate",
+   "category": "business",
+   "area": "XM",
+   "source": "ecb",
+   "source_series": "MIR.M.U2.B.A2A.A.R.A.2240.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New loans to non-financial companies, excluding overdrafts."
+  },
+  {
+   "id": "curve/US",
+   "name": "US Treasury curve",
+   "category": "curve",
+   "area": "US",
+   "source": "ust",
+   "source_series": "daily_treasury_yield_curve",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "1M",
+    "2M",
+    "3M",
+    "4M",
+    "6M",
+    "1Y",
+    "2Y",
+    "3Y",
+    "5Y",
+    "7Y",
+    "10Y",
+    "20Y",
+    "30Y"
+   ],
+   "observations": 100018,
+   "rows": 9251,
+   "first": "1990-01-02",
+   "last": "2026-12-24",
+   "note": "Par yields on the most recently auctioned Treasury securities."
+  },
+  {
+   "id": "curve/XM",
+   "name": "Euro area AAA government curve",
+   "category": "curve",
+   "area": "XM",
+   "source": "ecb",
+   "source_series": "YC.B.U2.EUR.4F.G_N_A.SV_C_YM",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "3M",
+    "1Y",
+    "2Y",
+    "3Y",
+    "5Y",
+    "7Y",
+    "10Y",
+    "20Y",
+    "30Y"
+   ],
+   "observations": 51318,
+   "rows": 5702,
+   "first": "2004-09-06",
+   "last": "2026-12-23",
+   "note": "Spot rates estimated by the ECB from AAA-rated euro area central government bonds."
+  },
+  {
+   "id": "deposit/AT",
+   "name": "Austria savings rate",
+   "category": "deposit",
+   "area": "AT",
+   "source": "ecb",
+   "source_series": "MIR.M.AT.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/BE",
+   "name": "Belgium savings rate",
+   "category": "deposit",
+   "area": "BE",
+   "source": "ecb",
+   "source_series": "MIR.M.BE.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/BG",
+   "name": "Bulgaria savings rate",
+   "category": "deposit",
+   "area": "BG",
+   "source": "ecb",
+   "source_series": "MIR.M.BG.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 238,
+   "rows": 238,
+   "first": "2007-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/CY",
+   "name": "Cyprus savings rate",
+   "category": "deposit",
+   "area": "CY",
+   "source": "ecb",
+   "source_series": "MIR.M.CY.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 215,
+   "rows": 215,
+   "first": "2008-12",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/DE",
+   "name": "Germany savings rate",
+   "category": "deposit",
+   "area": "DE",
+   "source": "ecb",
+   "source_series": "MIR.M.DE.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/EE",
+   "name": "Estonia savings rate",
+   "category": "deposit",
+   "area": "EE",
+   "source": "ecb",
+   "source_series": "MIR.M.EE.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 310,
+   "rows": 310,
+   "first": "2000-07",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/ES",
+   "name": "Spain savings rate",
+   "category": "deposit",
+   "area": "ES",
+   "source": "ecb",
+   "source_series": "MIR.M.ES.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/FI",
+   "name": "Finland savings rate",
+   "category": "deposit",
+   "area": "FI",
+   "source": "ecb",
+   "source_series": "MIR.M.FI.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/FR",
+   "name": "France savings rate",
+   "category": "deposit",
+   "area": "FR",
+   "source": "ecb",
+   "source_series": "MIR.M.FR.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/GR",
+   "name": "Greece savings rate",
+   "category": "deposit",
+   "area": "GR",
+   "source": "ecb",
+   "source_series": "MIR.M.GR.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 224,
+   "rows": 224,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/HR",
+   "name": "Croatia savings rate",
+   "category": "deposit",
+   "area": "HR",
+   "source": "ecb",
+   "source_series": "MIR.M.HR.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 179,
+   "rows": 179,
+   "first": "2011-12",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/IE",
+   "name": "Ireland savings rate",
+   "category": "deposit",
+   "area": "IE",
+   "source": "ecb",
+   "source_series": "MIR.M.IE.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/IT",
+   "name": "Italy savings rate",
+   "category": "deposit",
+   "area": "IT",
+   "source": "ecb",
+   "source_series": "MIR.M.IT.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/LT",
+   "name": "Lithuania savings rate",
+   "category": "deposit",
+   "area": "LT",
+   "source": "ecb",
+   "source_series": "MIR.M.LT.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 265,
+   "rows": 265,
+   "first": "2004-10",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/LU",
+   "name": "Luxembourg savings rate",
+   "category": "deposit",
+   "area": "LU",
+   "source": "ecb",
+   "source_series": "MIR.M.LU.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 317,
+   "rows": 317,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/LV",
+   "name": "Latvia savings rate",
+   "category": "deposit",
+   "area": "LV",
+   "source": "ecb",
+   "source_series": "MIR.M.LV.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 274,
+   "rows": 274,
+   "first": "2004-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/MT",
+   "name": "Malta savings rate",
+   "category": "deposit",
+   "area": "MT",
+   "source": "ecb",
+   "source_series": "MIR.M.MT.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 227,
+   "rows": 227,
+   "first": "2007-10",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/NL",
+   "name": "Netherlands savings rate",
+   "category": "deposit",
+   "area": "NL",
+   "source": "ecb",
+   "source_series": "MIR.M.NL.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 242,
+   "rows": 242,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/PT",
+   "name": "Portugal savings rate",
+   "category": "deposit",
+   "area": "PT",
+   "source": "ecb",
+   "source_series": "MIR.M.PT.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/SI",
+   "name": "Slovenia savings rate",
+   "category": "deposit",
+   "area": "SI",
+   "source": "ecb",
+   "source_series": "MIR.M.SI.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 258,
+   "rows": 258,
+   "first": "2005-05",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/SK",
+   "name": "Slovakia savings rate",
+   "category": "deposit",
+   "area": "SK",
+   "source": "ecb",
+   "source_series": "MIR.M.SK.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 226,
+   "rows": 226,
+   "first": "2008-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "deposit/XM",
+   "name": "Euro area savings rate",
+   "category": "deposit",
+   "area": "XM",
+   "source": "ecb",
+   "source_series": "MIR.M.U2.B.L22.A.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 322,
+   "rows": 322,
+   "first": "2000-01",
+   "last": "2026-10",
+   "note": "New household deposits with an agreed maturity."
+  },
+  {
+   "id": "gilt/10Y",
+   "name": "UK 10-year gilt yield",
+   "category": "gilt",
+   "area": "GB",
+   "source": "boe",
+   "source_series": "IUDMNPY",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 8373,
+   "rows": 8373,
+   "first": "1993-11-01",
+   "last": "2026-12-17",
+   "note": "Nominal par yield."
+  },
+  {
+   "id": "gilt/20Y",
+   "name": "UK 20-year gilt yield",
+   "category": "gilt",
+   "area": "GB",
+   "source": "boe",
+   "source_series": "IUDLNPY",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 6814,
+   "rows": 6814,
+   "first": "2000-01-04",
+   "last": "2026-12-17",
+   "note": "Nominal par yield."
+  },
+  {
+   "id": "gilt/5Y",
+   "name": "UK 5-year gilt yield",
+   "category": "gilt",
+   "area": "GB",
+   "source": "boe",
+   "source_series": "IUDSNPY",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 8351,
+   "rows": 8351,
+   "first": "1993-12-01",
+   "last": "2026-12-17",
+   "note": "Nominal par yield."
+  },
+  {
+   "id": "gov10y/AT",
+   "name": "Austria 10-year government yield",
+   "category": "gov10y",
+   "area": "AT",
+   "source": "ecb",
+   "source_series": "IRS.M.AT.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 407,
+   "rows": 407,
+   "first": "1993-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/BE",
+   "name": "Belgium 10-year government yield",
+   "category": "gov10y",
+   "area": "BE",
+   "source": "ecb",
+   "source_series": "IRS.M.BE.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 450,
+   "rows": 450,
+   "first": "1989-06",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/BG",
+   "name": "Bulgaria 10-year government yield",
+   "category": "gov10y",
+   "area": "BG",
+   "source": "ecb",
+   "source_series": "IRS.M.BG.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 287,
+   "rows": 287,
+   "first": "2003-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/CY",
+   "name": "Cyprus 10-year government yield",
+   "category": "gov10y",
+   "area": "CY",
+   "source": "ecb",
+   "source_series": "IRS.M.CY.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/CZ",
+   "name": "Czechia 10-year government yield",
+   "category": "gov10y",
+   "area": "CZ",
+   "source": "ecb",
+   "source_series": "IRS.M.CZ.L.L40.CI.0000.CZK.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/DE",
+   "name": "Germany 10-year government yield",
+   "category": "gov10y",
+   "area": "DE",
+   "source": "ecb",
+   "source_series": "IRS.M.DE.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 443,
+   "rows": 443,
+   "first": "1990-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/DK",
+   "name": "Denmark 10-year government yield",
+   "category": "gov10y",
+   "area": "DK",
+   "source": "ecb",
+   "source_series": "IRS.M.DK.L.L40.CI.0000.DKK.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 523,
+   "rows": 523,
+   "first": "1983-05",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/EE",
+   "name": "Estonia 10-year government yield",
+   "category": "gov10y",
+   "area": "EE",
+   "source": "ecb",
+   "source_series": "IRS.M.EE.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 78,
+   "rows": 78,
+   "first": "2020-06",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/ES",
+   "name": "Spain 10-year government yield",
+   "category": "gov10y",
+   "area": "ES",
+   "source": "ecb",
+   "source_series": "IRS.M.ES.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 421,
+   "rows": 421,
+   "first": "1991-11",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/FI",
+   "name": "Finland 10-year government yield",
+   "category": "gov10y",
+   "area": "FI",
+   "source": "ecb",
+   "source_series": "IRS.M.FI.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 424,
+   "rows": 424,
+   "first": "1991-08",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/FR",
+   "name": "France 10-year government yield",
+   "category": "gov10y",
+   "area": "FR",
+   "source": "ecb",
+   "source_series": "IRS.M.FR.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 491,
+   "rows": 491,
+   "first": "1986-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/GB",
+   "name": "United Kingdom 10-year government yield",
+   "category": "gov10y",
+   "area": "GB",
+   "source": "ecb",
+   "source_series": "IRS.M.GB.L.L40.CI.0000.GBP.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 325,
+   "rows": 325,
+   "first": "1993-01",
+   "last": "2020-01",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/GR",
+   "name": "Greece 10-year government yield",
+   "category": "gov10y",
+   "area": "GR",
+   "source": "ecb",
+   "source_series": "IRS.M.GR.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 409,
+   "rows": 409,
+   "first": "1992-10",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/HR",
+   "name": "Croatia 10-year government yield",
+   "category": "gov10y",
+   "area": "HR",
+   "source": "ecb",
+   "source_series": "IRS.M.HR.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 252,
+   "rows": 252,
+   "first": "2005-12",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/HU",
+   "name": "Hungary 10-year government yield",
+   "category": "gov10y",
+   "area": "HU",
+   "source": "ecb",
+   "source_series": "IRS.M.HU.L.L40.CI.0000.HUF.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/IE",
+   "name": "Ireland 10-year government yield",
+   "category": "gov10y",
+   "area": "IE",
+   "source": "ecb",
+   "source_series": "IRS.M.IE.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 407,
+   "rows": 407,
+   "first": "1993-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/IT",
+   "name": "Italy 10-year government yield",
+   "category": "gov10y",
+   "area": "IT",
+   "source": "ecb",
+   "source_series": "IRS.M.IT.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 429,
+   "rows": 429,
+   "first": "1991-03",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/LT",
+   "name": "Lithuania 10-year government yield",
+   "category": "gov10y",
+   "area": "LT",
+   "source": "ecb",
+   "source_series": "IRS.M.LT.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/LU",
+   "name": "Luxembourg 10-year government yield",
+   "category": "gov10y",
+   "area": "LU",
+   "source": "ecb",
+   "source_series": "IRS.M.LU.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 398,
+   "rows": 398,
+   "first": "1993-10",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/LV",
+   "name": "Latvia 10-year government yield",
+   "category": "gov10y",
+   "area": "LV",
+   "source": "ecb",
+   "source_series": "IRS.M.LV.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/MT",
+   "name": "Malta 10-year government yield",
+   "category": "gov10y",
+   "area": "MT",
+   "source": "ecb",
+   "source_series": "IRS.M.MT.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/NL",
+   "name": "Netherlands 10-year government yield",
+   "category": "gov10y",
+   "area": "NL",
+   "source": "ecb",
+   "source_series": "IRS.M.NL.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 488,
+   "rows": 488,
+   "first": "1986-04",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/PL",
+   "name": "Poland 10-year government yield",
+   "category": "gov10y",
+   "area": "PL",
+   "source": "ecb",
+   "source_series": "IRS.M.PL.L.L40.CI.0000.PLN.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/PT",
+   "name": "Portugal 10-year government yield",
+   "category": "gov10y",
+   "area": "PT",
+   "source": "ecb",
+   "source_series": "IRS.M.PT.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 401,
+   "rows": 401,
+   "first": "1993-07",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/RO",
+   "name": "Romania 10-year government yield",
+   "category": "gov10y",
+   "area": "RO",
+   "source": "ecb",
+   "source_series": "IRS.M.RO.L.L40.CI.0000.RON.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 260,
+   "rows": 260,
+   "first": "2005-04",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/SE",
+   "name": "Sweden 10-year government yield",
+   "category": "gov10y",
+   "area": "SE",
+   "source": "ecb",
+   "source_series": "IRS.M.SE.L.L40.CI.0000.SEK.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 479,
+   "rows": 479,
+   "first": "1987-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/SI",
+   "name": "Slovenia 10-year government yield",
+   "category": "gov10y",
+   "area": "SI",
+   "source": "ecb",
+   "source_series": "IRS.M.SI.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 297,
+   "rows": 297,
+   "first": "2002-03",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/SK",
+   "name": "Slovakia 10-year government yield",
+   "category": "gov10y",
+   "area": "SK",
+   "source": "ecb",
+   "source_series": "IRS.M.SK.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 311,
+   "rows": 311,
+   "first": "2001-01",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "gov10y/XM",
+   "name": "Euro area 10-year government yield",
+   "category": "gov10y",
+   "area": "XM",
+   "source": "ecb",
+   "source_series": "IRS.M.U2.L.L40.CI.0000.EUR.N.Z",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 432,
+   "rows": 432,
+   "first": "1990-12",
+   "last": "2026-11",
+   "note": "Long-term interest rate used for EU convergence, monthly average."
+  },
+  {
+   "id": "inflation/AE",
+   "name": "United Arab Emirates inflation",
+   "category": "inflation",
+   "area": "AE",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.AE.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 204,
+   "rows": 204,
+   "first": "2009-01",
+   "last": "2025-12",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/AR",
+   "name": "Argentina inflation",
+   "category": "inflation",
+   "area": "AR",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.AR.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 994,
+   "rows": 994,
+   "first": "1944-01",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/AT",
+   "name": "Austria inflation",
+   "category": "inflation",
+   "area": "AT",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.AT.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 935,
+   "rows": 935,
+   "first": "1949-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/AU",
+   "name": "Australia inflation",
+   "category": "inflation",
+   "area": "AU",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.AU.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1242,
+   "rows": 1242,
+   "first": "1923-04",
+   "last": "2026-09",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/BE",
+   "name": "Belgium inflation",
+   "category": "inflation",
+   "area": "BE",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.BE.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1179,
+   "rows": 1179,
+   "first": "1921-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/BG",
+   "name": "Bulgaria inflation",
+   "category": "inflation",
+   "area": "BG",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.BG.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 427,
+   "rows": 427,
+   "first": "1991-05",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/BR",
+   "name": "Brazil inflation",
+   "category": "inflation",
+   "area": "BR",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.BR.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 551,
+   "rows": 551,
+   "first": "1981-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/CA",
+   "name": "Canada inflation",
+   "category": "inflation",
+   "area": "CA",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.CA.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1343,
+   "rows": 1343,
+   "first": "1915-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/CH",
+   "name": "Switzerland inflation",
+   "category": "inflation",
+   "area": "CH",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.CH.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1259,
+   "rows": 1259,
+   "first": "1922-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/CL",
+   "name": "Chile inflation",
+   "category": "inflation",
+   "area": "CL",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.CL.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1173,
+   "rows": 1173,
+   "first": "1929-03",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/CN",
+   "name": "China inflation",
+   "category": "inflation",
+   "area": "CN",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.CN.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 371,
+   "rows": 371,
+   "first": "1996-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/CO",
+   "name": "Colombia inflation",
+   "category": "inflation",
+   "area": "CO",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.CO.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 863,
+   "rows": 863,
+   "first": "1955-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/CY",
+   "name": "Cyprus inflation",
+   "category": "inflation",
+   "area": "CY",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.CY.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 551,
+   "rows": 551,
+   "first": "1981-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/CZ",
+   "name": "Czechia inflation",
+   "category": "inflation",
+   "area": "CZ",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.CZ.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 431,
+   "rows": 431,
+   "first": "1991-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/DE",
+   "name": "Germany inflation",
+   "category": "inflation",
+   "area": "DE",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.DE.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 923,
+   "rows": 923,
+   "first": "1950-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/DK",
+   "name": "Denmark inflation",
+   "category": "inflation",
+   "area": "DK",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.DK.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1235,
+   "rows": 1235,
+   "first": "1924-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/DZ",
+   "name": "Algeria inflation",
+   "category": "inflation",
+   "area": "DZ",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.DZ.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 370,
+   "rows": 370,
+   "first": "1996-01",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/EE",
+   "name": "Estonia inflation",
+   "category": "inflation",
+   "area": "EE",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.EE.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 401,
+   "rows": 401,
+   "first": "1993-07",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/ES",
+   "name": "Spain inflation",
+   "category": "inflation",
+   "area": "ES",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.ES.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 861,
+   "rows": 861,
+   "first": "1955-03",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/FI",
+   "name": "Finland inflation",
+   "category": "inflation",
+   "area": "FI",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.FI.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 885,
+   "rows": 885,
+   "first": "1953-01",
+   "last": "2026-09",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/FR",
+   "name": "France inflation",
+   "category": "inflation",
+   "area": "FR",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.FR.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 899,
+   "rows": 899,
+   "first": "1952-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/GB",
+   "name": "United Kingdom inflation",
+   "category": "inflation",
+   "area": "GB",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.GB.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1331,
+   "rows": 1331,
+   "first": "1916-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/GR",
+   "name": "Greece inflation",
+   "category": "inflation",
+   "area": "GR",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.GR.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 803,
+   "rows": 803,
+   "first": "1960-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/HK",
+   "name": "Hong Kong SAR inflation",
+   "category": "inflation",
+   "area": "HK",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.HK.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 914,
+   "rows": 914,
+   "first": "1948-03",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/HR",
+   "name": "Croatia inflation",
+   "category": "inflation",
+   "area": "HR",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.HR.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 406,
+   "rows": 406,
+   "first": "1993-01",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/HU",
+   "name": "Hungary inflation",
+   "category": "inflation",
+   "area": "HU",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.HU.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 407,
+   "rows": 407,
+   "first": "1993-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/ID",
+   "name": "Indonesia inflation",
+   "category": "inflation",
+   "area": "ID",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.ID.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 563,
+   "rows": 563,
+   "first": "1980-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/IE",
+   "name": "Ireland inflation",
+   "category": "inflation",
+   "area": "IE",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.IE.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1171,
+   "rows": 1171,
+   "first": "1923-10",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/IL",
+   "name": "Israel inflation",
+   "category": "inflation",
+   "area": "IL",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.IL.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 890,
+   "rows": 890,
+   "first": "1952-09",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/IN",
+   "name": "India inflation",
+   "category": "inflation",
+   "area": "IN",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.IN.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 871,
+   "rows": 871,
+   "first": "1954-04",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/IS",
+   "name": "Iceland inflation",
+   "category": "inflation",
+   "area": "IS",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.IS.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1043,
+   "rows": 1043,
+   "first": "1940-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/IT",
+   "name": "Italy inflation",
+   "category": "inflation",
+   "area": "IT",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.IT.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 947,
+   "rows": 947,
+   "first": "1948-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/JP",
+   "name": "Japan inflation",
+   "category": "inflation",
+   "area": "JP",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.JP.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 952,
+   "rows": 952,
+   "first": "1947-08",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/KR",
+   "name": "South Korea inflation",
+   "category": "inflation",
+   "area": "KR",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.KR.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 731,
+   "rows": 731,
+   "first": "1966-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/KW",
+   "name": "Kuwait inflation",
+   "category": "inflation",
+   "area": "KW",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.KW.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 235,
+   "rows": 235,
+   "first": "2007-01",
+   "last": "2026-07",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/LT",
+   "name": "Lithuania inflation",
+   "category": "inflation",
+   "area": "LT",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.LT.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 419,
+   "rows": 419,
+   "first": "1992-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/LU",
+   "name": "Luxembourg inflation",
+   "category": "inflation",
+   "area": "LU",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.LU.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 935,
+   "rows": 935,
+   "first": "1949-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/LV",
+   "name": "Latvia inflation",
+   "category": "inflation",
+   "area": "LV",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.LV.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 419,
+   "rows": 419,
+   "first": "1992-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/MA",
+   "name": "Morocco inflation",
+   "category": "inflation",
+   "area": "MA",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.MA.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 223,
+   "rows": 223,
+   "first": "2008-01",
+   "last": "2026-07",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/MK",
+   "name": "North Macedonia inflation",
+   "category": "inflation",
+   "area": "MK",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.MK.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 419,
+   "rows": 419,
+   "first": "1992-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/MT",
+   "name": "Malta inflation",
+   "category": "inflation",
+   "area": "MT",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.MT.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 610,
+   "rows": 610,
+   "first": "1976-01",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/MX",
+   "name": "Mexico inflation",
+   "category": "inflation",
+   "area": "MX",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.MX.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 683,
+   "rows": 683,
+   "first": "1970-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/MY",
+   "name": "Malaysia inflation",
+   "category": "inflation",
+   "area": "MY",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.MY.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 695,
+   "rows": 695,
+   "first": "1969-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/NL",
+   "name": "Netherlands inflation",
+   "category": "inflation",
+   "area": "NL",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.NL.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 728,
+   "rows": 728,
+   "first": "1966-01",
+   "last": "2026-08",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/NO",
+   "name": "Norway inflation",
+   "category": "inflation",
+   "area": "NO",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.NO.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1267,
+   "rows": 1267,
+   "first": "1921-03",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/NZ",
+   "name": "New Zealand inflation",
+   "category": "inflation",
+   "area": "NZ",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.NZ.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1203,
+   "rows": 1203,
+   "first": "1926-07",
+   "last": "2026-09",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/PE",
+   "name": "Peru inflation",
+   "category": "inflation",
+   "area": "PE",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.PE.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 923,
+   "rows": 923,
+   "first": "1950-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/PH",
+   "name": "Philippines inflation",
+   "category": "inflation",
+   "area": "PH",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.PH.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 827,
+   "rows": 827,
+   "first": "1958-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/PL",
+   "name": "Poland inflation",
+   "category": "inflation",
+   "area": "PL",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.PL.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 443,
+   "rows": 443,
+   "first": "1990-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/PT",
+   "name": "Portugal inflation",
+   "category": "inflation",
+   "area": "PT",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.PT.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 935,
+   "rows": 935,
+   "first": "1949-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/RO",
+   "name": "Romania inflation",
+   "category": "inflation",
+   "area": "RO",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.RO.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 422,
+   "rows": 422,
+   "first": "1991-10",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/RS",
+   "name": "Serbia inflation",
+   "category": "inflation",
+   "area": "RS",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.RS.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 384,
+   "rows": 384,
+   "first": "1994-12",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/RU",
+   "name": "Russia inflation",
+   "category": "inflation",
+   "area": "RU",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.RU.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 299,
+   "rows": 299,
+   "first": "2002-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/SA",
+   "name": "Saudi Arabia inflation",
+   "category": "inflation",
+   "area": "SA",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.SA.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 431,
+   "rows": 431,
+   "first": "1991-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/SE",
+   "name": "Sweden inflation",
+   "category": "inflation",
+   "area": "SE",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.SE.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1003,
+   "rows": 1003,
+   "first": "1919-03",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/SG",
+   "name": "Singapore inflation",
+   "category": "inflation",
+   "area": "SG",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.SG.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 778,
+   "rows": 778,
+   "first": "1962-01",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/SI",
+   "name": "Slovenia inflation",
+   "category": "inflation",
+   "area": "SI",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.SI.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 405,
+   "rows": 405,
+   "first": "1993-01",
+   "last": "2026-09",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/SK",
+   "name": "Slovakia inflation",
+   "category": "inflation",
+   "area": "SK",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.SK.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 430,
+   "rows": 430,
+   "first": "1991-01",
+   "last": "2026-10",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/TH",
+   "name": "Thailand inflation",
+   "category": "inflation",
+   "area": "TH",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.TH.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 599,
+   "rows": 599,
+   "first": "1977-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/TR",
+   "name": "Türkiye inflation",
+   "category": "inflation",
+   "area": "TR",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.TR.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 743,
+   "rows": 743,
+   "first": "1965-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/US",
+   "name": "United States inflation",
+   "category": "inflation",
+   "area": "US",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.US.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1353,
+   "rows": 1353,
+   "first": "1914-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/XM",
+   "name": "Euro area inflation",
+   "category": "inflation",
+   "area": "XM",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.XM.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 431,
+   "rows": 431,
+   "first": "1991-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "inflation/ZA",
+   "name": "South Africa inflation",
+   "category": "inflation",
+   "area": "ZA",
+   "source": "bis",
+   "source_series": "WS_LONG_CPI M.ZA.771",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1247,
+   "rows": 1247,
+   "first": "1923-01",
+   "last": "2026-11",
+   "note": "Consumer prices, change on a year earlier."
+  },
+  {
+   "id": "mortgage/AT",
+   "name": "Austria mortgage rate",
+   "category": "mortgage",
+   "area": "AT",
+   "source": "ecb",
+   "source_series": "MIR.M.AT.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/BE",
+   "name": "Belgium mortgage rate",
+   "category": "mortgage",
+   "area": "BE",
+   "source": "ecb",
+   "source_series": "MIR.M.BE.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/BG",
+   "name": "Bulgaria mortgage rate",
+   "category": "mortgage",
+   "area": "BG",
+   "source": "ecb",
+   "source_series": "MIR.M.BG.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 10,
+   "rows": 10,
+   "first": "2026-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/CY",
+   "name": "Cyprus mortgage rate",
+   "category": "mortgage",
+   "area": "CY",
+   "source": "ecb",
+   "source_series": "MIR.M.CY.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 226,
+   "rows": 226,
+   "first": "2008-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/DE",
+   "name": "Germany mortgage rate",
+   "category": "mortgage",
+   "area": "DE",
+   "source": "ecb",
+   "source_series": "MIR.M.DE.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/EE",
+   "name": "Estonia mortgage rate",
+   "category": "mortgage",
+   "area": "EE",
+   "source": "ecb",
+   "source_series": "MIR.M.EE.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 262,
+   "rows": 262,
+   "first": "2005-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/ES",
+   "name": "Spain mortgage rate",
+   "category": "mortgage",
+   "area": "ES",
+   "source": "ecb",
+   "source_series": "MIR.M.ES.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/FI",
+   "name": "Finland mortgage rate",
+   "category": "mortgage",
+   "area": "FI",
+   "source": "ecb",
+   "source_series": "MIR.M.FI.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/FR",
+   "name": "France mortgage rate",
+   "category": "mortgage",
+   "area": "FR",
+   "source": "ecb",
+   "source_series": "MIR.M.FR.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/GR",
+   "name": "Greece mortgage rate",
+   "category": "mortgage",
+   "area": "GR",
+   "source": "ecb",
+   "source_series": "MIR.M.GR.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/HR",
+   "name": "Croatia mortgage rate",
+   "category": "mortgage",
+   "area": "HR",
+   "source": "ecb",
+   "source_series": "MIR.M.HR.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 46,
+   "rows": 46,
+   "first": "2023-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/IE",
+   "name": "Ireland mortgage rate",
+   "category": "mortgage",
+   "area": "IE",
+   "source": "ecb",
+   "source_series": "MIR.M.IE.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/IT",
+   "name": "Italy mortgage rate",
+   "category": "mortgage",
+   "area": "IT",
+   "source": "ecb",
+   "source_series": "MIR.M.IT.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/LT",
+   "name": "Lithuania mortgage rate",
+   "category": "mortgage",
+   "area": "LT",
+   "source": "ecb",
+   "source_series": "MIR.M.LT.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 142,
+   "rows": 142,
+   "first": "2015-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/LU",
+   "name": "Luxembourg mortgage rate",
+   "category": "mortgage",
+   "area": "LU",
+   "source": "ecb",
+   "source_series": "MIR.M.LU.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/LV",
+   "name": "Latvia mortgage rate",
+   "category": "mortgage",
+   "area": "LV",
+   "source": "ecb",
+   "source_series": "MIR.M.LV.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 154,
+   "rows": 154,
+   "first": "2014-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/MT",
+   "name": "Malta mortgage rate",
+   "category": "mortgage",
+   "area": "MT",
+   "source": "ecb",
+   "source_series": "MIR.M.MT.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 226,
+   "rows": 226,
+   "first": "2008-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/NL",
+   "name": "Netherlands mortgage rate",
+   "category": "mortgage",
+   "area": "NL",
+   "source": "ecb",
+   "source_series": "MIR.M.NL.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/PT",
+   "name": "Portugal mortgage rate",
+   "category": "mortgage",
+   "area": "PT",
+   "source": "ecb",
+   "source_series": "MIR.M.PT.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/SI",
+   "name": "Slovenia mortgage rate",
+   "category": "mortgage",
+   "area": "SI",
+   "source": "ecb",
+   "source_series": "MIR.M.SI.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/SK",
+   "name": "Slovakia mortgage rate",
+   "category": "mortgage",
+   "area": "SK",
+   "source": "ecb",
+   "source_series": "MIR.M.SK.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 226,
+   "rows": 226,
+   "first": "2008-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "mortgage/XM",
+   "name": "Euro area mortgage rate",
+   "category": "mortgage",
+   "area": "XM",
+   "source": "ecb",
+   "source_series": "MIR.M.U2.B.A2C.AM.R.A.2250.EUR.N",
+   "frequency": "monthly",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 286,
+   "rows": 286,
+   "first": "2003-01",
+   "last": "2026-10",
+   "note": "New loans to households for house purchase, all maturities."
+  },
+  {
+   "id": "overnight/ESTR",
+   "name": "€STR overnight rate",
+   "category": "overnight",
+   "area": "XM",
+   "source": "ecb",
+   "source_series": "EST.B.EU000A2X2A25.WT",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 1853,
+   "rows": 1853,
+   "first": "2019-10-01",
+   "last": "2026-12-23",
+   "note": "Euro short-term rate, volume-weighted trimmed mean."
+  },
+  {
+   "id": "overnight/SONIA",
+   "name": "SONIA overnight rate",
+   "category": "overnight",
+   "area": "GB",
+   "source": "boe",
+   "source_series": "IUDSOIA",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "observations",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 7575,
+   "rows": 7575,
+   "first": "1997-01-02",
+   "last": "2026-12-22",
+   "note": "Sterling overnight index average."
+  },
+  {
+   "id": "policy/AR",
+   "name": "Argentina policy rate",
+   "category": "policy",
+   "area": "AR",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.AR",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 8768,
+   "rows": 3192,
+   "first": "1993-04-01",
+   "last": "2025-07-10",
+   "note": ""
+  },
+  {
+   "id": "policy/AT",
+   "name": "Austria policy rate",
+   "category": "policy",
+   "area": "AT",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.AT",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 19633,
+   "rows": 103,
+   "first": "1945-04-01",
+   "last": "1998-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/AU",
+   "name": "Australia policy rate",
+   "category": "policy",
+   "area": "AU",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.AU",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 12852,
+   "rows": 3378,
+   "first": "1976-04-07",
+   "last": "2026-12-17",
+   "note": ""
+  },
+  {
+   "id": "policy/BE",
+   "name": "Belgium policy rate",
+   "category": "policy",
+   "area": "BE",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.BE",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 18806,
+   "rows": 255,
+   "first": "1945-01-01",
+   "last": "1998-12-30",
+   "note": ""
+  },
+  {
+   "id": "policy/BR",
+   "name": "Brazil policy rate",
+   "category": "policy",
+   "area": "BR",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.BR",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 13335,
+   "rows": 2350,
+   "first": "1986-06-04",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/CA",
+   "name": "Canada policy rate",
+   "category": "policy",
+   "area": "CA",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.CA",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 17264,
+   "rows": 1088,
+   "first": "1960-07-27",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/CH",
+   "name": "Switzerland policy rate",
+   "category": "policy",
+   "area": "CH",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.CH",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 21065,
+   "rows": 92,
+   "first": "1946-01-01",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/CL",
+   "name": "Chile policy rate",
+   "category": "policy",
+   "area": "CL",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.CL",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 7453,
+   "rows": 126,
+   "first": "1997-02-07",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/CN",
+   "name": "China policy rate",
+   "category": "policy",
+   "area": "CN",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.CN",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 11038,
+   "rows": 50,
+   "first": "1996-01-01",
+   "last": "2026-12-19",
+   "note": ""
+  },
+  {
+   "id": "policy/CO",
+   "name": "Colombia policy rate",
+   "category": "policy",
+   "area": "CO",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.CO",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 11581,
+   "rows": 148,
+   "first": "1995-04-06",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/CZ",
+   "name": "Czechia policy rate",
+   "category": "policy",
+   "area": "CZ",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.CZ",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 7954,
+   "rows": 119,
+   "first": "1995-12-08",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/DE",
+   "name": "Germany policy rate",
+   "category": "policy",
+   "area": "DE",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.DE",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 18446,
+   "rows": 259,
+   "first": "1948-07-01",
+   "last": "1998-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/DK",
+   "name": "Denmark policy rate",
+   "category": "policy",
+   "area": "DK",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.DK",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 24186,
+   "rows": 256,
+   "first": "1946-01-01",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/ES",
+   "name": "Spain policy rate",
+   "category": "policy",
+   "area": "ES",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.ES",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 19723,
+   "rows": 1029,
+   "first": "1945-01-01",
+   "last": "1998-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/FR",
+   "name": "France policy rate",
+   "category": "policy",
+   "area": "FR",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.FR",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 19704,
+   "rows": 264,
+   "first": "1945-01-20",
+   "last": "1998-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/GB",
+   "name": "United Kingdom policy rate",
+   "category": "policy",
+   "area": "GB",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.GB",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 23506,
+   "rows": 326,
+   "first": "1946-01-01",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/GR",
+   "name": "Greece policy rate",
+   "category": "policy",
+   "area": "GR",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.GR",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 16316,
+   "rows": 75,
+   "first": "1956-05-01",
+   "last": "2000-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/HK",
+   "name": "Hong Kong SAR policy rate",
+   "category": "policy",
+   "area": "HK",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.HK",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 7344,
+   "rows": 163,
+   "first": "1998-09-07",
+   "last": "2026-12-17",
+   "note": ""
+  },
+  {
+   "id": "policy/HR",
+   "name": "Croatia policy rate",
+   "category": "policy",
+   "area": "HR",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.HR",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 5963,
+   "rows": 4817,
+   "first": "1993-01-04",
+   "last": "2022-07-18",
+   "note": ""
+  },
+  {
+   "id": "policy/HU",
+   "name": "Hungary policy rate",
+   "category": "policy",
+   "area": "HU",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.HU",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 10226,
+   "rows": 165,
+   "first": "1987-01-02",
+   "last": "2026-12-16",
+   "note": ""
+  },
+  {
+   "id": "policy/ID",
+   "name": "Indonesia policy rate",
+   "category": "policy",
+   "area": "ID",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.ID",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 5252,
+   "rows": 93,
+   "first": "2005-07-05",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/IL",
+   "name": "Israel policy rate",
+   "category": "policy",
+   "area": "IL",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.IL",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 12206,
+   "rows": 164,
+   "first": "1993-07-01",
+   "last": "2026-11-30",
+   "note": ""
+  },
+  {
+   "id": "policy/IN",
+   "name": "India policy rate",
+   "category": "policy",
+   "area": "IN",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.IN",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 21524,
+   "rows": 98,
+   "first": "1946-01-01",
+   "last": "2026-10-19",
+   "note": ""
+  },
+  {
+   "id": "policy/IS",
+   "name": "Iceland policy rate",
+   "category": "policy",
+   "area": "IS",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.IS",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 7211,
+   "rows": 116,
+   "first": "1998-03-02",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/IT",
+   "name": "Italy policy rate",
+   "category": "policy",
+   "area": "IT",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.IT",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 19723,
+   "rows": 72,
+   "first": "1945-01-01",
+   "last": "1998-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/JP",
+   "name": "Japan policy rate",
+   "category": "policy",
+   "area": "JP",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.JP",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 24953,
+   "rows": 92,
+   "first": "1946-01-01",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/KR",
+   "name": "South Korea policy rate",
+   "category": "policy",
+   "area": "KR",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.KR",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 6882,
+   "rows": 63,
+   "first": "1999-05-06",
+   "last": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "policy/KW",
+   "name": "Kuwait policy rate",
+   "category": "policy",
+   "area": "KW",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.KW",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 8968,
+   "rows": 42,
+   "first": "2002-06-03",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/MA",
+   "name": "Morocco policy rate",
+   "category": "policy",
+   "area": "MA",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.MA",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 9371,
+   "rows": 20,
+   "first": "2001-01-01",
+   "last": "2026-08-31",
+   "note": ""
+  },
+  {
+   "id": "policy/MK",
+   "name": "North Macedonia policy rate",
+   "category": "policy",
+   "area": "MK",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.MK",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 6746,
+   "rows": 385,
+   "first": "2000-01-03",
+   "last": "2026-12-10",
+   "note": ""
+  },
+  {
+   "id": "policy/MX",
+   "name": "Mexico policy rate",
+   "category": "policy",
+   "area": "MX",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.MX",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 9137,
+   "rows": 1749,
+   "first": "1998-11-03",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/MY",
+   "name": "Malaysia policy rate",
+   "category": "policy",
+   "area": "MY",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.MY",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 8642,
+   "rows": 405,
+   "first": "1995-11-03",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/NL",
+   "name": "Netherlands policy rate",
+   "category": "policy",
+   "area": "NL",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.NL",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 19723,
+   "rows": 130,
+   "first": "1945-01-01",
+   "last": "1998-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/NO",
+   "name": "Norway policy rate",
+   "category": "policy",
+   "area": "NO",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.NO",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 10297,
+   "rows": 149,
+   "first": "1986-03-03",
+   "last": "2026-12-16",
+   "note": ""
+  },
+  {
+   "id": "policy/NZ",
+   "name": "New Zealand policy rate",
+   "category": "policy",
+   "area": "NZ",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.NZ",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 12452,
+   "rows": 2801,
+   "first": "1985-01-04",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/PE",
+   "name": "Peru policy rate",
+   "category": "policy",
+   "area": "PE",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.PE",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 5951,
+   "rows": 87,
+   "first": "2003-09-05",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/PH",
+   "name": "Philippines policy rate",
+   "category": "policy",
+   "area": "PH",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.PH",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 9554,
+   "rows": 981,
+   "first": "1986-01-02",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/PL",
+   "name": "Poland policy rate",
+   "category": "policy",
+   "area": "PL",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.PL",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 9151,
+   "rows": 104,
+   "first": "1993-01-16",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/PT",
+   "name": "Portugal policy rate",
+   "category": "policy",
+   "area": "PT",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.PT",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 19723,
+   "rows": 37,
+   "first": "1945-01-01",
+   "last": "1998-12-31",
+   "note": ""
+  },
+  {
+   "id": "policy/RO",
+   "name": "Romania policy rate",
+   "category": "policy",
+   "area": "RO",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.RO",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 6055,
+   "rows": 80,
+   "first": "2003-01-06",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/RS",
+   "name": "Serbia policy rate",
+   "category": "policy",
+   "area": "RS",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.RS",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 10919,
+   "rows": 164,
+   "first": "1997-01-01",
+   "last": "2026-12-11",
+   "note": ""
+  },
+  {
+   "id": "policy/RU",
+   "name": "Russia policy rate",
+   "category": "policy",
+   "area": "RU",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.RU",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 8813,
+   "rows": 153,
+   "first": "1992-01-01",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/SA",
+   "name": "Saudi Arabia policy rate",
+   "category": "policy",
+   "area": "SA",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.SA",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 7030,
+   "rows": 66,
+   "first": "2000-01-31",
+   "last": "2026-12-13",
+   "note": ""
+  },
+  {
+   "id": "policy/SE",
+   "name": "Sweden policy rate",
+   "category": "policy",
+   "area": "SE",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.SE",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 20532,
+   "rows": 503,
+   "first": "1946-01-02",
+   "last": "2026-12-21",
+   "note": ""
+  },
+  {
+   "id": "policy/TH",
+   "name": "Thailand policy rate",
+   "category": "policy",
+   "area": "TH",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.TH",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 8204,
+   "rows": 70,
+   "first": "2000-05-23",
+   "last": "2026-12-17",
+   "note": ""
+  },
+  {
+   "id": "policy/TR",
+   "name": "Türkiye policy rate",
+   "category": "policy",
+   "area": "TR",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.TR",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 6245,
+   "rows": 110,
+   "first": "2002-02-20",
+   "last": "2026-12-18",
+   "note": ""
+  },
+  {
+   "id": "policy/US",
+   "name": "United States policy rate",
+   "category": "policy",
+   "area": "US",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.US",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 26472,
+   "rows": 5704,
+   "first": "1954-07-01",
+   "last": "2026-12-21",
+   "note": "Midpoint of the federal funds target range in recent years; the effective rate in earlier decades."
+  },
+  {
+   "id": "policy/XM",
+   "name": "Euro area policy rate",
+   "category": "policy",
+   "area": "XM",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.XM",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 10185,
+   "rows": 63,
+   "first": "1999-01-01",
+   "last": "2026-12-21",
+   "note": "Main refinancing rate until 17 September 2024, deposit facility rate after. That switch accounts for 0.50 points of the fall recorded on 18 September 2024."
+  },
+  {
+   "id": "policy/ZA",
+   "name": "South Africa policy rate",
+   "category": "policy",
+   "area": "ZA",
+   "source": "bis",
+   "source_series": "WS_CBPOL D.ZA",
+   "frequency": "daily",
+   "unit": "percent",
+   "storage": "changes",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "observations": 13797,
+   "rows": 462,
+   "first": "1980-12-31",
+   "last": "2026-12-18",
+   "note": ""
+  }
+ ]
+}

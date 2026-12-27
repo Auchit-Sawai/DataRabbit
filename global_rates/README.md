@@ -1,5 +1,12 @@
 # Global Rates module
 
+There are two layers:
+
+- **`series/`** feeds the dashboard. It stores one compact CSV per series in `data/series/`, with metadata in `index.json` and changed history in `revisions.csv`. Run it with `python -m global_rates.series.collect`.
+- **`collectors/`** is the earlier layer, with one full record per observation. It is run by hand and covers sources whose reuse terms are still under review. The rest of this page describes it.
+
+To add a series, write a parser in `series/fetch.py` that returns `Series` objects, add its publisher and terms to `series/sources.py`, and test the parser with a small fixture.
+
 This package collects official interest-rate series into one provenance-preserving schema. It is designed for repeatable historical backfills, small incremental requests and GitHub-hosted CSV/JSON files.
 
 ## Run it
@@ -39,6 +46,6 @@ Current adapters: BIS SDMX, World Bank Indicators API v2, ECB SDMX CSV, FRED obs
 
 ## Automation
 
-The workflow at `.github/workflows/global_rates_daily.yml` has a daily UTC schedule and a manual dispatch. Scheduled collection requires the repository variable `GLOBAL_RATES_ENABLE_SCHEDULED_COLLECTION=true`; it remains off until the live checks and rights reviews are complete. FRED keys belong in the repository secret `FRED_API_KEY`. The workflow commits only data and coverage changes and skips no-op commits.
+The daily workflow refreshes only the `series/` layer. Run these collectors by hand. FRED needs `FRED_API_KEY` in your environment.
 
-DataRabbit currently has no committed observations. Coverage counts only actual files under `data/processed`; a registered source is not reported as covered.
+Coverage counts only actual files under `data/processed`; a registered source is not reported as covered.

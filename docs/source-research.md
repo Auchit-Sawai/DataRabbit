@@ -1,5 +1,18 @@
 # Official source research
 
+## In the dashboard
+
+Terms were read on 27 December 2026.
+
+| Source | Data used | Terms |
+| --- | --- | --- |
+| BIS | [Bulk files](https://data.bis.org/bulkdownload) `WS_CBPOL` and `WS_LONG_CPI` | [Free use with BIS cited](https://data.bis.org/help/legal). In a commercial product, including the statistics may not lead to an additional charge. |
+| ECB | `YC`, `EST`, `MIR` and `IRS` datasets | [Free commercial and non-commercial reuse](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html) with the source quoted and statistics unmodified. Third-party data is excluded. |
+| Bank of England | `IUDSOIA`, `IUDSNPY`, `IUDMNPY`, `IUDLNPY` | [Open Government Licence v3.0](https://www.bankofengland.co.uk/legal), with a set attribution line for SONIA. |
+| U.S. Treasury | Daily par yield curve | A U.S. Government work, which has [no U.S. copyright](https://www.usa.gov/government-copyright). |
+
+## Earlier research, 26 December 2026
+
 Research checked on 2026-12-26. This is an engineering record, not a substitute for each institution's current terms. Confirm terms again before a data backfill or redistribution change.
 
 | Source | Official entry point and method | Authentication / coverage | History and frequency | Redistribution and current state |
