@@ -1,0 +1,26 @@
+Copyright (c) 2026 Auchit Sawai. All rights reserved.
+
+This repository is public so that the work can be read and checked. It is not
+open source.
+
+You may view this repository, and fork it on GitHub as GitHub's Terms of
+Service allow. You may also use the public website, load its published data
+files, and embed its charts with the embed code the website provides.
+
+Any other copying, modification, distribution, hosting or commercial use of the
+source code, design or text needs prior written permission from the copyright
+holder.
+
+This notice does not cover material that belongs to others, which keeps its own
+terms:
+
+- Data from the Bank for International Settlements, European Central Bank, Bank
+  of England and U.S. Department of the Treasury. See docs/source-research.md
+  and the Data page of the website.
+- The Bricolage Grotesque and Instrument Sans fonts, under the SIL Open Font
+  License 1.1. See web/assets/fonts.
+- Map shapes from Natural Earth, which are in the public domain.
+
+The software and data are provided "as is", without warranty of any kind. To the
+extent the law allows, the copyright holder is not liable for any claim, damages
+or other liability arising from their use.

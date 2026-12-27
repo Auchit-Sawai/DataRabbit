@@ -29,5 +29,5 @@ The site is static and is built by `python -m global_rates.series.build --out pu
 
 ## Licensing
 
-No software licence is currently declared for this repository. Data source permissions are separate and are described in the source register and research notes. Do not add a software licence or change a dataset's reuse status without an explicit owner decision and source evidence.
+The code is all rights reserved, as set out in [LICENSE](LICENSE). Data source permissions are separate and are described in the source register and research notes. Do not change the software licence or change a dataset's reuse status without an explicit owner decision and source evidence.
 

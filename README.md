@@ -84,5 +84,8 @@ The earlier per-observation collectors in `global_rates/collectors` remain for s
 - BIS terms allow free use with attribution, but its statistics may not add a charge in a commercial product.
 - Sources publish on their own schedules. Each table shows the date its data runs to.
 - The euro area policy rate follows the main refinancing rate until 17 September 2024 and the deposit facility rate after.
-- The repository has no software licence yet, so the code may not be reused without permission.
 - This is information, not investment advice. No publisher endorses this project.
+
+## Licence
+
+Copyright (c) 2026 Auchit Sawai. All rights reserved. You may read the code, use the website, load its data files and embed its charts. Any other use of the code needs written permission. See [LICENSE](LICENSE). Data, fonts and map shapes keep their own terms.

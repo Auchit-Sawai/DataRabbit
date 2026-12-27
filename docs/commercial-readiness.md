@@ -20,7 +20,7 @@ No customer, paid usage, revenue, pricing, market-size or forecast data has been
 ## Decisions required before a commercial launch
 
 - Choose and clear the final company/product name. Several unrelated data products already use DataRabbit or a close spelling; the current name is a working name until trademark and domain review.
-- Select and publish the source-code licence, or define a proprietary distribution model. A public repository without a licence does not grant code reuse rights.
+- Confirm the code licence with a lawyer. The repository is all rights reserved since 27 December 2026.
 - Approve a funding amount, instrument, use-of-funds budget and public investor contact route.
 - Add founder and team biographies only after the people and claims are confirmed.
 - Validate the customer segment, pricing and product workflow through design-partner conversations.
