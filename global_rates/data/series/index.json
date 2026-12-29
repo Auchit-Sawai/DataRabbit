@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
  "checked": {
-  "bis": "2026-12-28T14:31:26+00:00",
-  "ecb": "2026-12-28T14:31:26+00:00",
-  "boe": "2026-12-28T14:31:26+00:00",
-  "ust": "2026-12-28T14:31:26+00:00"
+  "bis": "2026-12-29T13:40:55+00:00",
+  "ecb": "2026-12-29T13:40:55+00:00",
+  "boe": "2026-12-29T13:40:55+00:00",
+  "ust": "2026-12-29T13:40:55+00:00"
  },
  "series": [
   {
@@ -473,10 +473,10 @@
     "20Y",
     "30Y"
    ],
-   "observations": 100018,
-   "rows": 9251,
+   "observations": 100031,
+   "rows": 9252,
    "first": "1990-01-02",
-   "last": "2026-12-24",
+   "last": "2026-12-28",
    "note": "Par yields on the most recently auctioned Treasury securities."
   },
   {
@@ -501,10 +501,10 @@
     "20Y",
     "30Y"
    ],
-   "observations": 51327,
-   "rows": 5703,
+   "observations": 51336,
+   "rows": 5704,
    "first": "2004-09-06",
-   "last": "2026-12-24",
+   "last": "2026-12-28",
    "note": "Spot rates estimated by the ECB from AAA-rated euro area central government bonds."
   },
   {
@@ -3301,10 +3301,10 @@
     "date",
     "value"
    ],
-   "observations": 1854,
-   "rows": 1854,
+   "observations": 1855,
+   "rows": 1855,
    "first": "2019-10-01",
-   "last": "2026-12-24",
+   "last": "2026-12-28",
    "note": "Euro short-term rate, volume-weighted trimmed mean."
   },
   {
@@ -3321,10 +3321,10 @@
     "date",
     "value"
    ],
-   "observations": 7575,
-   "rows": 7575,
+   "observations": 7576,
+   "rows": 7576,
    "first": "1997-01-02",
-   "last": "2026-12-22",
+   "last": "2026-12-23",
    "note": "Sterling overnight index average."
   },
   {
