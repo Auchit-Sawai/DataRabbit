@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
  "checked": {
-  "bis": "2026-12-30T12:56:59+00:00",
-  "ecb": "2026-12-30T12:56:59+00:00",
-  "boe": "2026-12-30T12:56:59+00:00",
-  "ust": "2026-12-30T12:56:59+00:00"
+  "bis": "2026-12-31T13:15:30+00:00",
+  "ecb": "2026-12-31T13:15:30+00:00",
+  "boe": "2026-12-31T13:15:30+00:00",
+  "ust": "2026-12-31T13:15:30+00:00"
  },
  "series": [
   {
@@ -473,10 +473,10 @@
     "20Y",
     "30Y"
    ],
-   "observations": 100044,
-   "rows": 9253,
+   "observations": 100057,
+   "rows": 9254,
    "first": "1990-01-02",
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "note": "Par yields on the most recently auctioned Treasury securities."
   },
   {
@@ -3301,10 +3301,10 @@
     "date",
     "value"
    ],
-   "observations": 1856,
-   "rows": 1856,
+   "observations": 1857,
+   "rows": 1857,
    "first": "2019-10-01",
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "note": "Euro short-term rate, volume-weighted trimmed mean."
   },
   {
@@ -3321,10 +3321,10 @@
     "date",
     "value"
    ],
-   "observations": 7577,
-   "rows": 7577,
+   "observations": 7578,
+   "rows": 7578,
    "first": "1997-01-02",
-   "last": "2026-12-24",
+   "last": "2026-12-29",
    "note": "Sterling overnight index average."
   },
   {
